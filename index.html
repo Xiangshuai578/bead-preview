@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e6">
+<title>配一条自己的串</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#2c2620;background:radial-gradient(120% 80% at 30% 0%,#fdfaf4 0%,#f6efe4 45%,#efe5d6 100%);
+    display:flex;flex-direction:column;
+    padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{padding:10px 18px 0;display:flex;align-items:center;justify-content:space-between}
+  h1{margin:0;font-family:"Songti SC","STSong",serif;font-size:19px;letter-spacing:2px;font-weight:600}
+  .wrist{font-size:12px;color:#7a6a56;background:rgba(255,255,255,.7);border:1px solid rgba(126,104,76,.18);
+         padding:5px 11px;border-radius:999px}
+  .sub{padding:5px 18px 0;font-size:11px;color:#a2927a;letter-spacing:.3px}
+
+  .stage{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0}
+  canvas{display:block;touch-action:none}
+
+  .stats{display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 6px}
+  .price{font-size:30px;font-weight:600;letter-spacing:-.5px;line-height:1}
+  .price small{font-size:15px;font-weight:500;margin-right:1px}
+  .price .meta{display:block;font-size:11px;font-weight:400;color:#9a8a72;margin-top:5px;letter-spacing:.2px}
+  .fit{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#4f6b3f;padding-bottom:5px}
+  .dot{width:6px;height:6px;border-radius:50%;background:#6d9a52;box-shadow:0 0 0 3px rgba(109,154,82,.16)}
+  .fit.warn{color:#a5701f}
+  .fit.warn .dot{background:#c98a2e;box-shadow:0 0 0 3px rgba(201,138,46,.18)}
+
+  .mix{display:flex;gap:6px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none}
+  .mix::-webkit-scrollbar{display:none}
+  .mix span{flex:0 0 auto;font-size:10.5px;color:#6d5c47;background:rgba(255,255,255,.66);
+            border:1px solid rgba(126,104,76,.14);padding:4px 9px;border-radius:8px}
+
+  .ops{display:flex;gap:7px;padding:0 18px 8px;overflow-x:auto;scrollbar-width:none}
+  .ops::-webkit-scrollbar{display:none}
+  .ops button{flex:0 0 auto;font:inherit;font-size:12px;color:#5c4a36;background:rgba(255,255,255,.8);
+              border:1px solid rgba(126,104,76,.18);border-radius:10px;padding:8px 13px}
+  .ops button:active{background:#fff}
+  .ops button[disabled]{opacity:.35}
+
+  .tabs{display:flex;gap:14px;padding:6px 20px 8px;font-size:12.5px;color:#9a8a72}
+  .tabs b{font-weight:600;color:#3f3226;position:relative}
+  .tabs b:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#3f3226;border-radius:2px}
+
+  .shelf{display:flex;gap:9px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:none}
+  .shelf::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 68px;text-align:center;border:0;background:none;font:inherit;padding:0}
+  .tile .thumb{width:56px;height:56px;margin:0 auto 4px;border-radius:16px;background:linear-gradient(180deg,#fdfaf4,#f1e7d7);
+               box-shadow:0 2px 6px rgba(90,66,42,.10),0 0 0 1px rgba(126,104,76,.10) inset;
+               display:flex;align-items:center;justify-content:center;transition:transform .12s}
+  .tile:active .thumb{transform:scale(.94)}
+  .tile .nm{font-size:10px;color:#4a3d2f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .pr{font-size:9px;color:#9c8b73}
+  .tile.out{opacity:.35}
+
+  footer{display:flex;gap:10px;padding:2px 18px 12px}
+  footer button{flex:1;height:46px;border:0;border-radius:14px;font:inherit;font-size:14.5px;font-weight:600;letter-spacing:.5px}
+  #auto{background:rgba(255,255,255,.82);color:#5c4a36;box-shadow:0 0 0 1px rgba(126,104,76,.18) inset}
+  #save{background:linear-gradient(180deg,#3f3025,#2d2118);color:#f6ecdd;box-shadow:0 6px 14px rgba(58,44,30,.26)}
+  #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(45,33,24,.92);color:#f6ecdd;
+         font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;transition:.22s;pointer-events:none}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <h1>配一条自己的串</h1>
+  <span class="wrist" id="wrist">手围 16.0 cm</span>
+</header>
+<div class="sub">点珠子加进串 · 拖动换位置 · 价格实时算</div>
+
+<div class="stage"><canvas id="ring"></canvas></div>
+
+<div class="stats">
+  <div class="price"><small>¥</small><span id="price">0</span>
+    <span class="meta" id="meta"></span>
+  </div>
+  <div class="fit" id="fit"><span class="dot"></span><span id="fitText">—</span></div>
+</div>
+
+<div class="mix" id="mix"></div>
+
+<div class="ops" id="ops">
+  <button data-op="left">左移</button>
+  <button data-op="right">右移</button>
+  <button data-op="swap">换同款</button>
+  <button data-op="del">删除</button>
+  <button data-op="clear">清空</button>
+</div>
+
+<div class="tabs" id="cats"></div>
+<div class="shelf" id="shelf"></div>
+
+<footer>
+  <button id="auto">一键配串</button>
+  <button id="save">保存这个设计</button>
+</footer>
+<div id="toast"></div>
+
+<script>
+var ring = (function(){
+/**
+ * 串珠几何引擎（纯函数，不依赖 wx，可直接在 Node 里跑测试）
+ *
+ * 模型：外缘齐平 —— 珠子 i 的圆心距 Ri = Rout - r_i，小珠子嵌得深，像真手串。
+ * 相邻两颗相切：圆心距 = r_i + r_j + 缝隙，用余弦定理反解圆心夹角 θ。
+ * Rout 未知，二分求解使 Σθ = 2π。
+ */
+
+const GAP_MM = 0.2; // 弹力绳收紧后的珠间余量
+
+function solveRing(beads, gapMm) {
+  const g = (gapMm === undefined || gapMm === null) ? GAP_MM : gapMm;
+  const n = beads.length;
+  if (!n) return null;
+
+  const r = beads.map((b) => b.d / 2);
+  // 绳长 = Σ直径 + 缝隙 × 颗数（物理上的真实长度，跟环的半径无关）
+  let lengthMm = 0;
+  for (let i = 0; i < n; i++) lengthMm += beads[i].d + g;
+
+  function angleBetween(Rout, i, j) {
+    const Ri = Rout - r[i];
+    const Rj = Rout - r[j];
+    if (Ri <= 0 || Rj <= 0) return 0;
+    const need = r[i] + r[j] + g;
+    let c = (Ri * Ri + Rj * Rj - need * need) / (2 * Ri * Rj);
+    c = Math.max(-1, Math.min(1, c));
+    return Math.acos(c);
+  }
+
+  function f(Rout) {
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += angleBetween(Rout, i, (i + 1) % n);
+    return sum - Math.PI * 2;
+  }
+
+  let lo = Math.max.apply(null, r) * 1.02;
+  let hi = lo * 2;
+  let guard = 0;
+  while (f(hi) > 0 && guard++ < 60) hi *= 1.15;
+  for (let k = 0; k < 70; k++) {
+    const mid = (lo + hi) / 2;
+    if (f(mid) > 0) lo = mid;
+    else hi = mid;
+  }
+  const Rout = (lo + hi) / 2;
+
+  const radii = r.map((x) => Rout - x);
+  const angles = [-Math.PI / 2];
+  for (let i = 0; i < n - 1; i++) angles.push(angles[i] + angleBetween(Rout, i, i + 1));
+
+  return {
+    Rout: Rout,
+    radii: radii,
+    angles: angles,
+    lengthMm: lengthMm,
+    outerD: Rout * 2,
+    maxD: Math.max.apply(null, beads.map((b) => b.d))
+  };
+}
+
+/** 相邻两两的相切误差（px），给测试和自检用 */
+function tangencyError(layoutPx, gapPx) {
+  const b = layoutPx.beads;
+  const n = b.length;
+  let maxErr = 0;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const x1 = layoutPx.cx + Math.cos(layoutPx.angles[i]) * layoutPx.radiiPx[i];
+    const y1 = layoutPx.cy + Math.sin(layoutPx.angles[i]) * layoutPx.radiiPx[i];
+    const x2 = layoutPx.cx + Math.cos(layoutPx.angles[j]) * layoutPx.radiiPx[j];
+    const y2 = layoutPx.cy + Math.sin(layoutPx.angles[j]) * layoutPx.radiiPx[j];
+    const dist = Math.hypot(x2 - x1, y2 - y1);
+    const need = layoutPx.beadPx[i] + layoutPx.beadPx[j] + gapPx;
+    maxErr = Math.max(maxErr, Math.abs(dist - need));
+  }
+  return maxErr;
+}
+
+return {
+  GAP_MM: GAP_MM,
+  solveRing: solveRing,
+  tangencyError: tangencyError
+};
+
+})();
+var pricing = (function(){
+/**
+ * 计价引擎：文玩按克卖，克重 = 体积 × 密度
+ * 单颗克重 g = 4/3·π·(d/20)³·ρ·vol    （d 单位 mm，d/20 换成 cm）
+ * 单颗价格   = mode==='g' ? 克重 × 克价 : 件价
+ */
+
+function beadWeight(b) {
+  const rcm = b.d / 20;
+  const rho = b.rho || 1.1;
+  const vol = b.vol || 1;
+  return (4 / 3) * Math.PI * rcm * rcm * rcm * rho * vol;
+}
+
+function beadPrice(b) {
+  return b.mode === 'g' ? beadWeight(b) * b.price : b.price;
+}
+
+function sumWeight(beads) {
+  let s = 0;
+  for (let i = 0; i < beads.length; i++) s += beadWeight(beads[i]);
+  return s;
+}
+
+function sumPrice(beads) {
+  let s = 0;
+  for (let i = 0; i < beads.length; i++) s += beadPrice(beads[i]);
+  return s;
+}
+
+/** 手围贴合判断：串长比手围长 0.2cm ~ 2.4cm 算合适 */
+function fitLabel(lengthCm, wristCm) {
+  const diff = lengthCm - wristCm;
+  if (diff < 0.2) return { text: '偏紧', level: 'warn' };
+  if (diff > 2.4) return { text: '偏松', level: 'warn' };
+  return { text: '合适', level: 'ok' };
+}
+
+return {
+  beadWeight: beadWeight,
+  beadPrice: beadPrice,
+  sumWeight: sumWeight,
+  sumPrice: sumPrice,
+  fitLabel: fitLabel
+};
+
+})();
+var draw = (function(){
+/**
+ * 绘制层：与平台无关，传入 ctx 即可（小程序 canvas 2d / 浏览器 canvas 都能用）
+ *
+ * 一张图看起来"真"靠三件事，这一版全补上了：
+ *   1. 光源统一（左上 34°），高光小而紧，不再是一块白斑
+ *   2. 材质分档：琥珀通透 / 南红细腻 / 松石哑光 / 木料干涩 / 银器锐利
+ *   3. 边缘收敛：只在最外 2~3px 压暗，中间保留本色，珠子才不像塑料球
+ * 全部只用 createRadialGradient / arc / 半透明叠加，不用 filter:blur（小程序不支持）。
+ */
+
+const LIGHT_X = -0.34;
+const LIGHT_Y = -0.38;
+
+/** 材质档：spec=高光强度 specR=高光半径 trans=通透度 sheen=环境反光 edge=边缘压暗 */
+const MATERIAL = {
+  amber:     { spec: 0.92, specR: 0.20, trans: 0.62, sheen: 0.30, edge: 0.26 },
+  agate:     { spec: 0.82, specR: 0.15, trans: 0.26, sheen: 0.22, edge: 0.22 },
+  turquoise: { spec: 0.36, specR: 0.30, trans: 0.06, sheen: 0.14, edge: 0.20 },
+  wood:      { spec: 0.26, specR: 0.34, trans: 0.00, sheen: 0.10, edge: 0.28 },
+  bodhi:     { spec: 0.34, specR: 0.28, trans: 0.08, sheen: 0.13, edge: 0.22 },
+  metal:     { spec: 1.00, specR: 0.11, trans: 0.00, sheen: 0.34, edge: 0.40 }
+};
+
+function mat(tex) { return MATERIAL[tex] || MATERIAL.agate; }
+
+function shade(hex, amt) {
+  const c = hex.replace('#', '');
+  const full = c.length === 3 ? c.split('').map((x) => x + x).join('') : c;
+  const num = parseInt(full, 16);
+  let r = (num >> 16) & 255;
+  let g = (num >> 8) & 255;
+  let b = num & 255;
+  if (amt >= 0) {
+    r += (255 - r) * amt; g += (255 - g) * amt; b += (255 - b) * amt;
+  } else {
+    r *= (1 + amt); g *= (1 + amt); b *= (1 + amt);
+  }
+  return 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
+}
+
+function rgba(hex, a) {
+  const c = hex.replace('#', '');
+  const full = c.length === 3 ? c.split('').map((x) => x + x).join('') : c;
+  const num = parseInt(full, 16);
+  return 'rgba(' + ((num >> 16) & 255) + ',' + ((num >> 8) & 255) + ',' + (num & 255) + ',' + a + ')';
+}
+
+function ellipsePath(ctx, x, y, rx, ry, rot) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot || 0);
+  ctx.scale(rx, ry);
+  ctx.beginPath();
+  ctx.arc(0, 0, 1, 0, Math.PI * 2);
+  ctx.restore();
+}
+
+function makeImageCache(createImage) {
+  const cache = {};
+  return function get(url) {
+    if (!url) return null;
+    if (!cache[url]) {
+      const img = createImage();
+      img.src = url;
+      cache[url] = img;
+    }
+    return cache[url];
+  };
+}
+
+function seeded(id, salt) {
+  let v = 0;
+  for (let q = 0; q < id.length; q++) v += id.charCodeAt(q) * (q + 3);
+  v = v * 37 + (salt || 0) * 7 + 11;
+  return function () { v = (v * 9301 + 49297) % 233280; return v / 233280; };
+}
+
+/** 材质纹理（已裁圆，坐标用珠子圆心） */
+function paintTexture(ctx, x, y, r, bead) {
+  const tex = bead.tex;
+
+  if (tex === 'amber') {
+    const rnd = seeded(bead.id, 1);
+    // 流淌纹：几条比底色更亮的斜带
+    for (let i = 0; i < 5; i++) {
+      const y0 = y + (rnd() - 0.5) * r * 1.25;
+      ctx.beginPath();
+      ctx.moveTo(x - r * 1.1, y0 + (rnd() - 0.5) * r * 0.3);
+      ctx.bezierCurveTo(x - r * 0.3, y0 + r * 0.42, x + r * 0.35, y0 - r * 0.4, x + r * 1.1, y0 + r * 0.16);
+      ctx.strokeStyle = 'rgba(255,247,222,' + (0.10 + rnd() * 0.13).toFixed(3) + ')';
+      ctx.lineWidth = r * (0.05 + rnd() * 0.07);
+      ctx.stroke();
+    }
+    // 云雾状棉絮
+    for (let i = 0; i < 4; i++) {
+      const cxp = x + (rnd() - 0.5) * r * 1.2;
+      const cyp = y + (rnd() - 0.5) * r * 1.2;
+      const rr = r * 0.22 + rnd() * r * 0.36;
+      const gg = ctx.createRadialGradient(cxp, cyp, 0, cxp, cyp, rr);
+      gg.addColorStop(0, 'rgba(255,238,200,' + (0.16 + rnd() * 0.16).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(255,238,200,0)');
+      ctx.fillStyle = gg;
+      ctx.beginPath();
+      ctx.arc(cxp, cyp, rr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 杂质点：真实琥珀躲不掉，一颗两颗反而镇得住
+    for (let i = 0; i < 3; i++) {
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.78;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, r * (0.014 + rnd() * 0.022), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(88,52,14,' + (0.20 + rnd() * 0.24).toFixed(3) + ')';
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'agate') {
+    const rnd = seeded(bead.id, 3);
+    // 朱砂点：细密、大小两级，密的才像南红
+    for (let i = 0; i < 46; i++) {
+      const rr = r * (0.012 + rnd() * 0.026);
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.9;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, rr, 0, Math.PI * 2);
+      ctx.fillStyle = rnd() > 0.5
+        ? 'rgba(96,12,10,' + (0.18 + rnd() * 0.22).toFixed(3) + ')'
+        : 'rgba(255,178,166,' + (0.10 + rnd() * 0.14).toFixed(3) + ')';
+      ctx.fill();
+    }
+    // 一条水线
+    const yy = y + (rnd() - 0.5) * r * 0.9;
+    ctx.beginPath();
+    ctx.moveTo(x - r, yy);
+    ctx.bezierCurveTo(x - r * 0.35, yy + r * 0.22, x + r * 0.3, yy - r * 0.2, x + r, yy + r * 0.08);
+    ctx.strokeStyle = 'rgba(255,255,255,.10)';
+    ctx.lineWidth = r * 0.12;
+    ctx.stroke();
+    return;
+  }
+
+  if (tex === 'turquoise') {
+    const rnd = seeded(bead.id, 4);
+    // 铁线：主脉 + 分叉，别画成随机折线
+    for (let i = 0; i < 3; i++) {
+      let px = x - r + rnd() * r * 0.8;
+      let py = y + (rnd() - 0.5) * r * 1.6;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      const steps = 4 + Math.floor(rnd() * 3);
+      for (let k = 0; k < steps; k++) {
+        px += r * (0.35 + rnd() * 0.45);
+        py += (rnd() - 0.5) * r * 0.75;
+        ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = 'rgba(46,36,22,' + (0.24 + rnd() * 0.18).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.6, r * (0.035 + rnd() * 0.03));
+      ctx.stroke();
+    }
+    // 哑光颗粒
+    for (let i = 0; i < 18; i++) {
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.88;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, r * (0.012 + rnd() * 0.018), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(28,52,58,.14)';
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'wood') {
+    const rnd = seeded(bead.id, 5);
+    for (let i = 0; i < 9; i++) {
+      const rr = r * (0.08 + i * 0.11) + rnd() * r * 0.02;
+      const a0 = rnd() * 3;
+      ctx.beginPath();
+      ctx.arc(x + (rnd() - 0.5) * r * 0.24, y + (rnd() - 0.5) * r * 0.24, rr, a0, a0 + 1.9 + rnd());
+      ctx.strokeStyle = 'rgba(24,12,8,' + (0.14 + rnd() * 0.16).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.5, r * (0.03 + rnd() * 0.03));
+      ctx.stroke();
+    }
+    // 棕眼
+    for (let i = 0; i < 14; i++) {
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.85;
+      ellipsePath(ctx, x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, r * 0.03, r * 0.014, ang);
+      ctx.fillStyle = 'rgba(16,8,4,.22)';
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'bodhi') {
+    const rnd = seeded(bead.id, 6);
+    // 星点
+    for (let i = 0; i < 40; i++) {
+      const rr = r * (0.011 + rnd() * 0.018);
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.9;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, rr, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(96,74,44,' + (0.30 + rnd() * 0.24).toFixed(3) + ')';
+      ctx.fill();
+    }
+    // 月眼
+    const mx = x + r * 0.16;
+    const my = y - r * 0.2;
+    const mg = ctx.createRadialGradient(mx, my, 0, mx, my, r * 0.14);
+    mg.addColorStop(0, 'rgba(52,34,16,.78)');
+    mg.addColorStop(1, 'rgba(52,34,16,0)');
+    ctx.beginPath();
+    ctx.arc(mx, my, r * 0.14, 0, Math.PI * 2);
+    ctx.fillStyle = mg;
+    ctx.fill();
+    return;
+  }
+
+  if (tex === 'metal') {
+    // 金属不做纹理，全靠高光形状，见 drawBead
+    return;
+  }
+}
+
+/** 单颗珠子 */
+function drawBead(ctx, x, y, r, bead, angle, opts) {
+  const o = opts || {};
+  const selected = !!o.selected;
+  const img = o.getImage ? o.getImage(bead.img) : null;
+  const ox = Math.cos(angle);
+  const oy = Math.sin(angle);
+  const m = mat(bead.tex);
+
+  ctx.save();
+
+  // 1) 接触阴影：偏右下一点，弱，只在珠子边上留一圈
+  const shx = x + r * 0.10;
+  const shy = y + r * 0.13;
+  const sh = ctx.createRadialGradient(shx, shy, r * 0.80, shx, shy, r * 1.34);
+  sh.addColorStop(0, 'rgba(74,54,36,0.26)');
+  sh.addColorStop(0.55, 'rgba(74,54,36,0.10)');
+  sh.addColorStop(1, 'rgba(74,54,36,0)');
+  ctx.beginPath();
+  ctx.arc(shx, shy, r * 1.34, 0, Math.PI * 2);
+  ctx.fillStyle = sh;
+  ctx.fill();
+
+  if (bead.img && img) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    try { ctx.drawImage(img, x - r, y - r, r * 2, r * 2); } catch (e) { /* 图没加载完就跳过 */ }
+    const lg = ctx.createRadialGradient(x + LIGHT_X * r, y + LIGHT_Y * r, r * 0.05, x, y, r * 1.1);
+    lg.addColorStop(0, 'rgba(255,255,255,.16)');
+    lg.addColorStop(0.42, 'rgba(255,255,255,0)');
+    lg.addColorStop(0.82, 'rgba(40,26,16,.08)');
+    lg.addColorStop(1, 'rgba(40,26,16,.28)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    ctx.restore();
+  } else if (bead.shape === '隔片') {
+    // 隔片是压扁的圆片，不是小球 —— 之前按球画，视觉上像掉了一粒灰
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.scale(1, 0.40);
+
+    const dg = ctx.createRadialGradient(LIGHT_X * r * 0.9, LIGHT_Y * r * 0.9, r * 0.05, 0, 0, r * 1.12);
+    dg.addColorStop(0, shade(bead.color, 0.52));
+    dg.addColorStop(0.30, shade(bead.color, 0.22));
+    dg.addColorStop(0.66, bead.color);
+    dg.addColorStop(0.92, shade(bead.color, -0.20));
+    dg.addColorStop(1, shade(bead.color, -0.34));
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.fillStyle = dg;
+    ctx.fill();
+
+    // 边缘厚度：一圈比正面更暗的亮边，圆片才立得住
+    for (let k = 0; k < 2; k++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r * (0.90 + k * 0.06), 0, Math.PI * 2);
+      ctx.strokeStyle = shade(bead.color, -0.42);
+      ctx.globalAlpha = 0.30 - k * 0.12;
+      ctx.lineWidth = r * 0.10;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.97, Math.PI * 0.75, Math.PI * 1.95);
+    ctx.strokeStyle = 'rgba(255,255,255,.34)';
+    ctx.lineWidth = r * 0.07;
+    ctx.stroke();
+
+    // 穿孔
+    const hole = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.26);
+    hole.addColorStop(0, 'rgba(28,18,10,.72)');
+    hole.addColorStop(0.7, 'rgba(40,26,14,.42)');
+    hole.addColorStop(1, 'rgba(40,26,14,0)');
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.26, 0, Math.PI * 2);
+    ctx.fillStyle = hole;
+    ctx.fill();
+
+    ctx.restore();
+  } else {
+    // 2) 球体：亮部收在左上，暗部只吃到 -0.30，中间大面积保留本色
+    const g = ctx.createRadialGradient(
+      x + LIGHT_X * r * 1.02, y + LIGHT_Y * r * 1.02, r * 0.02,
+      x, y, r * 1.30
+    );
+    g.addColorStop(0, shade(bead.color, 0.46));
+    g.addColorStop(0.20, shade(bead.color, 0.20));
+    g.addColorStop(0.52, bead.color);
+    g.addColorStop(0.80, shade(bead.color, -0.14));
+    g.addColorStop(0.94, shade(bead.color, -0.26));
+    g.addColorStop(1, shade(bead.color, -0.34));
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = g;
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.clip();
+
+    paintTexture(ctx, x, y, r, bead);
+
+    // 3) 通透：光从珠子内部透出来，位置在背光侧的偏里
+    if (m.trans > 0.05) {
+      const tx = x - LIGHT_X * r * 0.55;
+      const ty = y - LIGHT_Y * r * 0.55;
+      const tg = ctx.createRadialGradient(tx, ty, r * 0.05, tx, ty, r * 1.05);
+      tg.addColorStop(0, rgba(bead.color, 0.30 * m.trans));
+      tg.addColorStop(0.55, rgba(bead.color, 0.12 * m.trans));
+      tg.addColorStop(1, rgba(bead.color, 0));
+      ctx.fillStyle = tg;
+      ctx.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+
+    // 4) 边缘收敛：三层描边叠出柔和暗边（替代 blur）
+    for (let k = 0; k < 3; k++) {
+      ctx.beginPath();
+      ctx.arc(x, y, r * (0.855 + k * 0.048), 0, Math.PI * 2);
+      ctx.strokeStyle = shade(bead.color, -0.55);
+      ctx.globalAlpha = m.edge * (0.34 - k * 0.09);
+      ctx.lineWidth = r * 0.115;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    // 5) 高光：分两种性格
+    //   光泽（琥珀/南红/银）：小而紧的一点，边缘陡；
+    //   哑光（紫檀/菩提/松石）：不给白点，改成一大片 3%~7% 的油润面，才像抛光过的木头和石头
+    const hx = x + LIGHT_X * r * 0.62;
+    const hy = y + LIGHT_Y * r * 0.62;
+    if (m.spec >= 0.5) {
+      const specR = r * m.specR;
+      const hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, specR);
+      hg.addColorStop(0, 'rgba(255,255,255,' + (0.88 * m.spec).toFixed(2) + ')');
+      hg.addColorStop(0.34, 'rgba(255,255,255,' + (0.26 * m.spec).toFixed(2) + ')');
+      hg.addColorStop(1, 'rgba(255,255,255,0)');
+      ellipsePath(ctx, hx, hy, specR * 1.20, specR * 0.82, -0.7);
+      ctx.fillStyle = hg;
+      ctx.fill();
+    } else {
+      // 哑光：一大团极弱的亮雾，半径吃到 0.9r，靠过渡而不是靠白点
+      const sheenR = r * 0.92;
+      const sg = ctx.createRadialGradient(hx, hy, 0, hx, hy, sheenR);
+      sg.addColorStop(0, 'rgba(255,252,242,' + (0.16 * (1 - m.spec)).toFixed(3) + ')');
+      sg.addColorStop(0.55, 'rgba(255,252,242,' + (0.07 * (1 - m.spec)).toFixed(3) + ')');
+      sg.addColorStop(1, 'rgba(255,252,242,0)');
+      ctx.beginPath();
+      ctx.arc(hx, hy, sheenR, 0, Math.PI * 2);
+      ctx.fillStyle = sg;
+      ctx.fill();
+    }
+
+    // 6) 环境反光：右下外缘一道细弧，珠子才"站"在环境里
+    if (m.sheen > 0.15) {
+      ctx.beginPath();
+      ctx.arc(x, y, r * (0.90 - 0.02), Math.PI * 0.12, Math.PI * 0.52);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.30 * m.sheen).toFixed(2) + ')';
+      ctx.lineWidth = r * 0.085;
+      ctx.stroke();
+    }
+
+    // 7) 分离线：极细一圈，相邻珠子不糊在一起
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.985, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(56,38,24,0.20)';
+    ctx.lineWidth = Math.max(0.5, r * 0.035);
+    ctx.stroke();
+  }
+
+  // 挂件（弟子珠）
+  if (bead.hang) {
+    const jx = x + ox * r * 1.55;
+    const jy = y + oy * r * 1.55;
+    ctx.beginPath();
+    ctx.moveTo(x + ox * r * 0.95, y + oy * r * 0.95);
+    ctx.lineTo(jx - ox * r * 0.3, jy - oy * r * 0.3);
+    ctx.strokeStyle = 'rgba(120,96,66,.55)';
+    ctx.lineWidth = Math.max(1, r * 0.09);
+    ctx.stroke();
+    const cg = ctx.createRadialGradient(jx + LIGHT_X * r * 0.4, jy + LIGHT_Y * r * 0.4, 0, jx, jy, r * 0.46);
+    cg.addColorStop(0, shade(bead.color, 0.34));
+    cg.addColorStop(1, shade(bead.color, -0.26));
+    ctx.beginPath();
+    ctx.arc(jx, jy, r * 0.44, 0, Math.PI * 2);
+    ctx.fillStyle = cg;
+    ctx.fill();
+  }
+
+  if (selected) {
+    ctx.beginPath();
+    ctx.arc(x, y, r + 4.5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(150,58,40,.95)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x, y, r + 4.5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.restore();
+}
+
+/** 整串 */
+function drawScene(ctx, layout, opts) {
+  const o = opts || {};
+  const width = o.width || 0;
+  const height = o.height || 0;
+  ctx.clearRect(0, 0, width, height);
+
+  if (!layout || !layout.beads.length) {
+    ctx.fillStyle = '#a49a8c';
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('还没有珠子，点下面的素材开始搭', width / 2, height / 2);
+    return;
+  }
+
+  const cx = layout.cx;
+  const cy = layout.cy;
+  const maxR = Math.max.apply(null, layout.beadPx);
+
+  // 整串落地阴影：一个压扁的径向渐变，比每颗珠子自己投影更像"一串东西"
+  const floorY = cy + layout.RoutPx - maxR * 0.55;
+  const fs = ctx.createRadialGradient(cx, floorY, layout.RoutPx * 0.2, cx, floorY, layout.RoutPx * 1.15);
+  fs.addColorStop(0, 'rgba(92,68,44,0.10)');
+  fs.addColorStop(0.7, 'rgba(92,68,44,0.05)');
+  fs.addColorStop(1, 'rgba(92,68,44,0)');
+  ctx.save();
+  ctx.translate(cx, floorY);
+  ctx.scale(1, 0.34);
+  ctx.beginPath();
+  ctx.arc(0, 0, layout.RoutPx * 1.15, 0, Math.PI * 2);
+  ctx.fillStyle = fs;
+  ctx.fill();
+  ctx.restore();
+
+  // 绳：藏在珠子后面，只在缝隙里露一点
+  ctx.beginPath();
+  ctx.arc(cx, cy, Math.max(1, layout.RoutPx - maxR * 0.62), 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(126,102,72,.22)';
+  ctx.lineWidth = Math.max(1.5, maxR * 0.10);
+  ctx.stroke();
+
+  // 中心信息（可选，真实页面里由 DOM 画，这里默认关掉）
+  if (o.centerText !== false) {
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(38,34,29,.86)';
+    ctx.font = '600 16px sans-serif';
+    ctx.fillText((layout.lengthMm / 10).toFixed(1) + ' cm', cx, cy - 2);
+    ctx.font = '11px sans-serif';
+    ctx.fillStyle = 'rgba(140,128,111,.95)';
+    ctx.fillText(o.centerSub || '', cx, cy + 16);
+  }
+
+  // 珠子：按 y 排序，下面（前面）的后画
+  const order = layout.angles.map((a, i) => ({ a: a, i: i })).sort((p, q) => Math.sin(p.a) - Math.sin(q.a));
+  for (let k = 0; k < order.length; k++) {
+    const i = order[k].i;
+    const a = order[k].a;
+    const b = layout.beads[i];
+    const r = layout.beadPx[i] * (o.popScale ? o.popScale(b.id) : 1);
+    drawBead(
+      ctx,
+      cx + Math.cos(a) * layout.radiiPx[i],
+      cy + Math.sin(a) * layout.radiiPx[i],
+      r,
+      b,
+      a,
+      { selected: o.selectedIndex === i, getImage: o.getImage }
+    );
+  }
+
+  // 接触点 AO：两球相压的地方一定更暗，这一层决定"是不是串在一起的"
+  const n = layout.beads.length;
+  if (n > 1) {
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      const a1 = layout.angles[i];
+      const a2 = layout.angles[j];
+      const x1 = cx + Math.cos(a1) * layout.radiiPx[i];
+      const y1 = cy + Math.sin(a1) * layout.radiiPx[i];
+      const x2 = cx + Math.cos(a2) * layout.radiiPx[j];
+      const y2 = cy + Math.sin(a2) * layout.radiiPx[j];
+      const r1 = layout.beadPx[i];
+      const r2 = layout.beadPx[j];
+      const ux = (x2 - x1) / (r1 + r2);
+      const uy = (y2 - y1) / (r1 + r2);
+      // 接触点：按半径比例落在两圆心连线上
+      const mx = x1 + ux * r1;
+      const my = y1 + uy * r1;
+      const aoR = Math.min(r1, r2) * 0.62;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x1, y1, r1 * 0.995, 0, Math.PI * 2);
+      ctx.arc(x2, y2, r2 * 0.995, 0, Math.PI * 2);
+      ctx.clip();
+      const ao = ctx.createRadialGradient(mx, my, 0, mx, my, aoR);
+      ao.addColorStop(0, 'rgba(38,24,14,0.30)');
+      ao.addColorStop(0.55, 'rgba(38,24,14,0.10)');
+      ao.addColorStop(1, 'rgba(38,24,14,0)');
+      ctx.beginPath();
+      ctx.arc(mx, my, aoR, 0, Math.PI * 2);
+      ctx.fillStyle = ao;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  if (o.drag && o.drag.active) {
+    const di = o.drag.index;
+    const b = layout.beads[di];
+    ctx.save();
+    ctx.globalAlpha = 0.94;
+    drawBead(ctx, o.drag.x, o.drag.y - 30, layout.beadPx[di] * 1.12, b, -Math.PI / 2, { getImage: o.getImage });
+    ctx.restore();
+    if (o.drag.dropIndex >= 0 && layout.insertAngles[o.drag.dropIndex] !== undefined) {
+      const ia = layout.insertAngles[o.drag.dropIndex];
+      const ix = cx + Math.cos(ia) * (layout.RoutPx - layout.beadPx[di] * 0.6);
+      const iy = cy + Math.sin(ia) * (layout.RoutPx - layout.beadPx[di] * 0.6);
+      ctx.beginPath();
+      ctx.arc(ix, iy, layout.beadPx[di] * 0.66, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(150,58,40,.14)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ix, iy, layout.beadPx[di] * 0.66, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(150,58,40,.9)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+  }
+}
+
+return {
+  shade: shade,
+  rgba: rgba,
+  MATERIAL: MATERIAL,
+  drawBead: drawBead,
+  drawScene: drawScene,
+  makeImageCache: makeImageCache
+};
+
+})();
+var reorder = (function(){
+/**
+ * 拖拽重排（纯函数，便于测试）
+ * @param {string[]} arr   当前顺序
+ * @param {number}   from  被拖动的下标
+ * @param {number}   slot  插入槽：放到第 slot 颗之前（0..arr.length，length 表示末尾）
+ * @returns {{arr: string[], index: number}} 新顺序与被移动元素的新下标
+ */
+function moveToSlot(arr, from, slot) {
+  const a = arr.slice();
+  if (from < 0 || from >= a.length) return { arr: a, index: from };
+  const moved = a.splice(from, 1)[0];
+  let to = slot;
+  if (to > from) to -= 1;              // 抽出后，后面的位置整体前移一位
+  to = Math.max(0, Math.min(a.length, to));
+  a.splice(to, 0, moved);
+  return { arr: a, index: to };
+}
+
+return { moveToSlot: moveToSlot };
+
+})();
+var mockBeads = (function(){
+/**
+ * 默认珠子库（首次启动灌入本地）。
+ * 正式版：这一段由后台 /api/beads 返回，字段结构完全一致。
+ */
+const DEFAULT_BEADS = [
+  // 主珠：蜜蜡按克计价，密度 1.05–1.10；南红 2.6–2.7
+  { id: 'm01', name: '鸡油黄蜜蜡', cat: 'main', shape: '圆珠', d: 10, rho: 1.06, mode: 'g', price: 168, stock: 22, color: '#e0a13c', tex: 'amber' },
+  { id: 'm02', name: '白花蜜蜡', cat: 'main', shape: '圆珠', d: 10, rho: 1.06, mode: 'g', price: 238, stock: 14, color: '#efe0bd', tex: 'amber' },
+  { id: 'm03', name: '老蜜蜡', cat: 'main', shape: '圆珠', d: 10, rho: 1.08, mode: 'g', price: 320, stock: 6, color: '#b96a2a', tex: 'amber' },
+  { id: 'm04', name: '锦红南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.62, mode: 'g', price: 95, stock: 18, color: '#a8281f', tex: 'agate' },
+  { id: 'm05', name: '柿子红南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.62, mode: 'g', price: 65, stock: 26, color: '#c04a2c', tex: 'agate' },
+  { id: 'm06', name: '樱桃红南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.62, mode: 'g', price: 42, stock: 30, color: '#cf6a63', tex: 'agate' },
+  { id: 'm07', name: '冰飘南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.6, mode: 'g', price: 30, stock: 24, color: '#d99a92', tex: 'agate' },
+  { id: 'm08', name: '高瓷蓝绿松', cat: 'main', shape: '圆珠', d: 8, rho: 2.7, mode: 'g', price: 180, stock: 8, color: '#2f7f96', tex: 'turquoise' },
+  { id: 'm09', name: '菜籽黄绿松', cat: 'main', shape: '圆珠', d: 8, rho: 2.7, mode: 'g', price: 60, stock: 12, color: '#93a24a', tex: 'turquoise' },
+  { id: 'm10', name: '小叶紫檀', cat: 'main', shape: '圆珠', d: 8, rho: 1.1, mode: 'g', price: 9, stock: 40, color: '#5a2d24', tex: 'wood' },
+  { id: 'm11', name: '沉香', cat: 'main', shape: '圆珠', d: 8, rho: 0.95, mode: 'g', price: 34, stock: 10, color: '#6b4a2f', tex: 'wood' },
+  { id: 'm12', name: '星月菩提', cat: 'main', shape: '圆珠', d: 8, rho: 1.2, mode: 'g', price: 5, stock: 50, color: '#e6d6b4', tex: 'bodhi' },
+
+  // 隔珠 / 隔片
+  { id: 's01', name: '蜜蜡隔片', cat: 'spacer', shape: '隔片', d: 4, rho: 1.06, mode: 'pcs', price: 6, stock: 60, color: '#e3b45e', tex: 'amber', vol: 0.35 },
+  { id: 's02', name: '南红小隔珠', cat: 'spacer', shape: '圆珠', d: 6, rho: 2.62, mode: 'g', price: 40, stock: 34, color: '#b23026', tex: 'agate' },
+  { id: 's03', name: '银隔片', cat: 'spacer', shape: '隔片', d: 4, rho: 10.5, mode: 'pcs', price: 8, stock: 48, color: '#c2b49a', tex: 'metal', vol: 0.35 },
+  { id: 's04', name: '椰壳隔片', cat: 'spacer', shape: '隔片', d: 5, rho: 1.2, mode: 'pcs', price: 3, stock: 70, color: '#4a3527', tex: 'wood', vol: 0.35 },
+
+  // 配件
+  { id: 'a01', name: '蜜蜡三通', cat: 'acc', shape: '三通', d: 10, rho: 1.06, mode: 'pcs', price: 120, stock: 9, color: '#dfa94f', tex: 'amber' },
+  { id: 'a02', name: '南红佛头', cat: 'acc', shape: '佛头', d: 10, rho: 2.62, mode: 'pcs', price: 88, stock: 7, color: '#a8281f', tex: 'agate' },
+  { id: 'a03', name: '弟子珠', cat: 'acc', shape: '小珠', d: 5, rho: 2.62, mode: 'pcs', price: 5, stock: 40, color: '#c04a2c', tex: 'agate', hang: true, vol: 0.9 },
+  { id: 'a04', name: '银跑环', cat: 'acc', shape: '跑环', d: 8, rho: 10.5, mode: 'pcs', price: 25, stock: 16, color: '#c2b49a', tex: 'metal' }
+];
+
+/** 默认设计：蜜蜡为主、南红点缀、三通收口 */
+const DEFAULT_DESIGN = ['m01', 'm04', 's01', 'm02', 'm05', 's02', 'm01', 'm06', 's03', 'm07', 'm01', 'm05',
+  's01', 'm10', 'm04', 'm06', 's02', 'm01', 'm05', 'a01', 'm02'];
+
+return {
+  DEFAULT_BEADS: DEFAULT_BEADS,
+  DEFAULT_DESIGN: DEFAULT_DESIGN
+};
+
+})();
+</script>
+<script>
+(function () {
+  var ringUtil = ring, drawUtil = draw, price = pricing, mock = mockBeads;
+
+  var canvas = document.getElementById('ring');
+  var ctx = canvas.getContext('2d');
+  var DPR = Math.min(3, window.devicePixelRatio || 1);
+
+  var beadMap = {};
+  mock.DEFAULT_BEADS.forEach(function (b) { beadMap[b.id] = b; });
+
+  var design = mock.DEFAULT_DESIGN.slice();
+  var wrist = 16.0;
+  var selected = -1;
+  var cat = 'main';
+  var L = null, W = 0, H = 0;
+  var anim = { cur: [], targets: [], t: 1 };
+  var drag = null;
+  var CAT_LABEL = { main: '主珠', spacer: '隔珠', acc: '配件' };
+
+  /* ---------- 尺寸 ---------- */
+  function resize() {
+    var stage = canvas.parentNode;
+    var w = stage.clientWidth - 24;
+    var h = stage.clientHeight - 8;
+    W = Math.max(220, Math.min(w, h * 1.06));
+    H = Math.max(200, Math.min(h, W * 1.02));
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    build(false);
+  }
+
+  /* ---------- 几何 ---------- */
+  function beadsOf() {
+    return design.map(function (id) { return beadMap[id]; }).filter(Boolean);
+  }
+
+  function build(animate) {
+    var beads = beadsOf();
+    if (!beads.length) {
+      L = null; anim = { cur: [], targets: [], t: 1 };
+      stats();
+      render();
+      return;
+    }
+    var geo = ringUtil.solveRing(beads, ringUtil.GAP_MM);
+    var scale = Math.min(W, H) * 0.86 / geo.outerD;
+    L = {
+      beads: beads,
+      ring: geo,
+      RoutPx: geo.Rout * scale,
+      radiiPx: geo.radii.map(function (x) { return x * scale; }),
+      beadPx: beads.map(function (b) { return (b.d * scale) / 2; }),
+      cx: W / 2,
+      cy: H / 2,
+      angles: geo.angles.slice(),
+      insertAngles: geo.angles.map(function (a) { return a - 0.12; }),
+      lengthMm: geo.lengthMm
+    };
+    if (animate && anim.cur.length === L.angles.length) {
+      anim.targets = L.angles.slice(); anim.t = 0; tick();
+    } else {
+      anim = { cur: L.angles.slice(), targets: L.angles.slice(), t: 1 };
+    }
+    stats();
+    render();
+  }
+
+  function tick() {
+    if (anim.t >= 1) return;
+    anim.t = Math.min(1, anim.t + 0.12);
+    var e = anim.t < 0.5 ? 2 * anim.t * anim.t : 1 - Math.pow(-2 * anim.t + 2, 2) / 2;
+    for (var i = 0; i < anim.cur.length; i++) {
+      var d = anim.targets[i] - anim.cur[i];
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      anim.cur[i] += d * e;
+    }
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  function render() {
+    if (!L) {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#a49a8c';
+      ctx.font = '13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('还没有珠子，下面点一颗开始', W / 2, H / 2);
+      return;
+    }
+    L.angles = anim.cur;
+    drawUtil.drawScene(ctx, L, { width: W, height: H, centerText: false, selectedIndex: selected });
+  }
+
+  /* ---------- 数据面板 ---------- */
+  function stats() {
+    var beads = beadsOf();
+    var w = price.sumWeight(beads);
+    var p = price.sumPrice(beads);
+    var lenCm = L ? L.lengthMm / 10 : 0;
+    document.getElementById('price').textContent = p.toFixed(0);
+    document.getElementById('meta').textContent = beads.length + ' 颗 · ' + w.toFixed(1) + 'g · 串长 ' + lenCm.toFixed(1) + 'cm';
+    var fit = price.fitLabel(lenCm, wrist);
+    var box = document.getElementById('fit');
+    box.className = 'fit' + (fit.level === 'warn' ? ' warn' : '');
+    document.getElementById('fitText').textContent = fit.text + ' · ' + (lenCm - wrist >= 0 ? '长 ' : '短 ') + Math.abs(lenCm - wrist).toFixed(1) + 'cm';
+
+    var label = { amber: '蜜蜡', agate: '南红', turquoise: '绿松', wood: '木料', bodhi: '菩提', metal: '银' };
+    var agg = {}, order = [];
+    beads.forEach(function (b) {
+      var k = label[b.tex] || '其他';
+      if (!agg[k]) { agg[k] = 0; order.push(k); }
+      agg[k]++;
+    });
+    var mix = document.getElementById('mix');
+    mix.innerHTML = '';
+    order.forEach(function (k) {
+      var s = document.createElement('span');
+      s.textContent = k + ' ' + agg[k] + ' 颗';
+      mix.appendChild(s);
+    });
+  }
+
+  /* ---------- 触摸 ---------- */
+  function point(ev) {
+    var r = canvas.getBoundingClientRect();
+    return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+  }
+
+  function norm(a, base) {
+    while (a < base) a += Math.PI * 2;
+    while (a >= base + Math.PI * 2) a -= Math.PI * 2;
+    return a;
+  }
+
+  function hit(p) {
+    if (!L) return -1;
+    var dx = p.x - L.cx, dy = p.y - L.cy;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var pa = Math.atan2(dy, dx);
+    var best = -1, bestScore = 1e9;
+    for (var i = 0; i < anim.cur.length; i++) {
+      var bx = L.cx + Math.cos(anim.cur[i]) * L.radiiPx[i];
+      var by = L.cy + Math.sin(anim.cur[i]) * L.radiiPx[i];
+      var d = Math.hypot(p.x - bx, p.y - by);
+      if (d < L.beadPx[i] * 1.25 && d < bestScore) { bestScore = d; best = i; }
+    }
+    return best;
+  }
+
+  // 指针角度落在哪两颗之间 → 插入槽
+  function slotAt(pa) {
+    if (!L) return 0;
+    var base = anim.cur[0];
+    var p = norm(pa, base);
+    for (var i = 0; i < anim.cur.length; i++) {
+      var a0 = norm(anim.cur[i], base);
+      var a1 = i === anim.cur.length - 1 ? Math.PI * 2 : norm(anim.cur[i + 1], base);
+      if (p >= a0 && p < a1) return i + 1;
+    }
+    return 0;
+  }
+
+  canvas.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    var p = point(ev);
+    var i = hit(p);
+    selected = i;
+    drag = i >= 0 ? { from: i, moved: false, x: p.x, y: p.y, slot: -1 } : null;
+    render();
+    opsState();
+    if (i >= 0 && canvas.setPointerCapture) canvas.setPointerCapture(ev.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', function (ev) {
+    if (!drag) return;
+    var p = point(ev);
+    if (!drag.moved && Math.hypot(p.x - drag.x, p.y - drag.y) > 10) drag.moved = true;
+    if (!drag.moved) return;
+    drag.slot = slotAt(Math.atan2(p.y - L.cy, p.x - L.cx));
+    // 拖动预览：把被拖的珠子提出来画在手指上
+    render();
+    var b = L.beads[drag.from];
+    ctx.save();
+    ctx.globalAlpha = .95;
+    drawUtil.drawBead(ctx, p.x, p.y - 26, L.beadPx[drag.from] * 1.1, b, -Math.PI / 2, {});
+    ctx.restore();
+  });
+
+  canvas.addEventListener('pointerup', function (ev) {
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (d.moved && d.slot >= 0) {
+      var r = reorder.moveToSlot(design, d.from, d.slot);
+      design = r.arr;
+      selected = r.index;
+      build(true);
+    } else {
+      render();
+    }
+    opsState();
+  });
+
+  canvas.addEventListener('pointercancel', function () { drag = null; render(); });
+
+  /* ---------- 操作按钮 ---------- */
+  function move(dir) {
+    if (selected < 0 || !design.length) return;
+    var n = design.length;
+    var j = (selected + dir + n) % n;
+    var tmp = design[selected]; design[selected] = design[j]; design[j] = tmp;
+    selected = j;
+    build(true);
+    opsState();
+  }
+
+  function swap() {
+    if (selected < 0) return;
+    var cur = beadMap[design[selected]];
+    var pool = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === cur.cat && b.id !== cur.id; });
+    if (!pool.length) return;
+    var idx = 0;
+    for (var i = 0; i < pool.length; i++) if (pool[i].id === cur.id) idx = i;
+    var curIdx = design.filter(function (id) { return beadMap[id].cat === cur.cat; }).indexOf(cur.id);
+    design[selected] = pool[(Math.max(0, curIdx) + 1) % pool.length].id;
+    build(true);
+  }
+
+  function remove() {
+    if (selected < 0) return;
+    design.splice(selected, 1);
+    selected = Math.min(selected, design.length - 1);
+    build(true);
+    opsState();
+  }
+
+  function clearAll() {
+    design = []; selected = -1;
+    build(false);
+    opsState();
+  }
+
+  function autoMix() {
+    var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)].id; };
+    // 主珠优先挑值钱的（蜜蜡/南红），木料菩提当配角，配出来才像卖得出去的样子
+    var good = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === 'main' && b.d >= 8 && b.price >= 40; });
+    var any = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === 'main' && b.d >= 8; });
+    var sps = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === 'spacer'; });
+    var mains = Math.random() < 0.85 ? good : any;
+
+    var a = pick(mains), b = pick(mains);
+    while (b === a) b = pick(mains);
+
+    var target = (wrist + 1.2) * 10;      // 目标：比手围长 1.2cm
+    var out = [];
+    var len = 0;
+    while (len < target && out.length < 60) {
+      if (out.length && out.length % 5 === 0 && Math.random() > 0.35) {
+        out.push(pick(sps));              // 每隔几颗垫一片
+      } else {
+        out.push(Math.random() > 0.5 ? a : b);
+      }
+      len = out.reduce(function (s, id) { return s + beadMap[id].d + ringUtil.GAP_MM; }, 0);
+    }
+    // 超了就撤掉最后一颗，别一股脑加到 19cm
+    while (out.length > 3 && len > (wrist + 1.8) * 10) {
+      var last = beadMap[out.pop()];
+      len -= last.d + ringUtil.GAP_MM;
+    }
+    design = out;
+    selected = -1;
+    build(true);
+    opsState();
+    toast('已配好 ' + out.length + ' 颗 · 串长 ' + (len / 10).toFixed(1) + 'cm');
+  }
+
+  document.getElementById('ops').addEventListener('click', function (ev) {
+    var op = ev.target.getAttribute && ev.target.getAttribute('data-op');
+    if (!op) return;
+    if (op === 'left') move(-1);
+    else if (op === 'right') move(1);
+    else if (op === 'swap') swap();
+    else if (op === 'del') remove();
+    else if (op === 'clear') clearAll();
+  });
+
+  function opsState() {
+    var has = selected >= 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#ops button'), function (b) {
+      var op = b.getAttribute('data-op');
+      if (op !== 'clear') b.disabled = !has;
+      else b.disabled = !design.length;
+    });
+  }
+
+  /* ---------- 珠子库 ---------- */
+  function renderCats() {
+    var box = document.getElementById('cats');
+    box.innerHTML = '';
+    ['main', 'spacer', 'acc'].forEach(function (k) {
+      var s = document.createElement(k === cat ? 'b' : 'span');
+      s.textContent = CAT_LABEL[k];
+      s.style.cursor = 'pointer';
+      s.addEventListener('click', function () { cat = k; renderCats(); renderShelf(); });
+      box.appendChild(s);
+    });
+  }
+
+  function renderShelf() {
+    var box = document.getElementById('shelf');
+    box.innerHTML = '';
+    mock.DEFAULT_BEADS.filter(function (b) { return b.cat === cat; }).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.className = 'tile' + (b.stock <= 0 ? ' out' : '');
+      var thumb = document.createElement('div'); thumb.className = 'thumb';
+      var c = document.createElement('canvas');
+      c.width = 56 * 2; c.height = 56 * 2; c.style.width = '56px'; c.style.height = '56px';
+      var cc = c.getContext('2d'); cc.scale(2, 2);
+      drawUtil.drawBead(cc, 28, 29, 18, b, -Math.PI / 2, {});
+      thumb.appendChild(c);
+      var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = b.name;
+      var pr = document.createElement('div'); pr.className = 'pr';
+      pr.textContent = b.mode === 'g' ? '¥' + b.price + '/g' : '¥' + b.price + '/件';
+      btn.appendChild(thumb); btn.appendChild(nm); btn.appendChild(pr);
+      btn.addEventListener('click', function () { add(b.id); });
+      box.appendChild(btn);
+    });
+  }
+
+  function add(id) {
+    if (design.length >= 60) { toast('再多就编不进去了'); return; }
+    var n = design.length;
+    if (selected >= 0) design.splice(selected + 1, 0, id);
+    else design.push(id);
+    selected = selected >= 0 ? selected + 1 : design.length - 1;
+    build(true);
+    opsState();
+  }
+
+  /* ---------- 保存 ---------- */
+  document.getElementById('save').addEventListener('click', function () {
+    var arr = JSON.parse(localStorage.getItem('bead_designs') || '[]');
+    arr.unshift({ at: Date.now(), ids: design.slice(), price: price.sumPrice(beadsOf()).toFixed(0) });
+    localStorage.setItem('bead_designs', JSON.stringify(arr.slice(0, 20)));
+    toast('已存到本机（共 ' + Math.min(arr.length, 20) + ' 条）');
+  });
+
+  document.getElementById('auto').addEventListener('click', autoMix);
+
+  var toastTimer;
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'on';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ''; }, 1600);
+  }
+
+  window.addEventListener('resize', function () { resize(); });
+  window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
+
+  resize();
+  renderCats();
+  renderShelf();
+  opsState();
+})();
+</script>
+</body>
+</html>
