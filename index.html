@@ -4649,7 +4649,7 @@ return { CATALOG: CATALOG, DEFAULT_BEADS: DEFAULT_BEADS, DEFAULT_DESIGN: DEFAULT
     photo.appendChild(c);
     var hint = document.createElement('span');
     hint.style.cssText = 'font-size:10px;color:#a89478;margin-left:10px';
-    hint.textContent = '实拍图占位';
+    hint.textContent = '示意图 · 实物以成品图为准';
     var wrap = document.createElement('div');
     wrap.style.cssText = 'display:flex;align-items:center;gap:6px';
     wrap.appendChild(photo); wrap.appendChild(hint);
@@ -4688,8 +4688,8 @@ return { CATALOG: CATALOG, DEFAULT_BEADS: DEFAULT_BEADS, DEFAULT_DESIGN: DEFAULT
   /* ---------- 订购须知 ---------- */
   var NOTICE = [
     ['关于材质', '水晶、宝石类珠子每一颗都是天然独有的，会带有天然生长印记，很难做到颗颗毫无瑕疵。矿坑、冰裂、色带、棉絮都属于天然正常现象；珠子存在 1mm 以内尺寸浮动、照片轻微色差，都不属于质量问题。部分材质带有国检认可的优化工艺，同样不属于瑕疵。默认配绳为透明高弹弹力绳或无弹力棉绳。'],
-    ['关于发货', 'DIY 手串定制工期一般 3–5 个工作日。非偏远地区满 68 元包邮，偏远地区满 128 元包邮。不支持货到付款，默认发中通快递；着急可下单时自选顺丰、加急发货。'],
-    ['关于售后', '收到货有 48 小时鉴赏期，有质量问题可以联系客服退换。手串都是手工挑选、手工串制，无质量问题的个人原因退货需收取订单金额 20% 手工费，最高不超过 50 元。下单前可看实拍图参考。'],
+    ['关于发货', 'DIY 手串定制工期一般 3–5 个工作日。制作期间没有成品图；做好后会先拍成品图发给您确认，确认无误再发货。非偏远地区满 68 元包邮，偏远地区满 128 元包邮；不支持货到付款，默认发中通快递，着急可下单时自选顺丰、加急发货。'],
+    ['关于售后', '收到货有 48 小时鉴赏期，有质量问题可以联系客服退换。手串都是手工挑选、手工串制，无质量问题的个人原因退货需收取订单金额 20% 手工费，最高不超过 50 元。下单前可参考示意图；制作完成后会先拍成品图给您确认。'],
     ['金属配饰', '没办法保证永久不掉色，后期如果掉色可以邮寄回来免费补色，邮费自理。']
   ];
   document.getElementById('noticeBtn').addEventListener('click', function () {
@@ -4748,8 +4748,9 @@ return { CATALOG: CATALOG, DEFAULT_BEADS: DEFAULT_BEADS, DEFAULT_DESIGN: DEFAULT
       '<div class="word">' + word + '<small>心如珠宝 · 这一串只为你</small></div>' +
       '<div class="statline"><b>¥' + p.toFixed(0) + '</b>　' + beads.length + ' 颗　' +
         (L.lengthMm / 10).toFixed(1) + 'cm<br>' +
-        '可得 <b style="font-size:14px">' + pts + '</b> 积分（100 积分抵 10 元）</div>' +
-      '<div class="tip">转发给好友，好友注册即送 50 元券 · 发到广场被采纳下单再返 3%</div>' +
+        '可得 <b style="font-size:14px">' + pts + '</b> 积分（100 分抵 10 元，单笔最多抵 10%）</div>' +
+      '<div class="tip">下单后 3–5 天手工制作 · 做好先拍成品图给您确认，确认后才发货</div>' +
+      '<div class="tip" style="margin-top:4px">转发给好友，好友注册即送 50 元券（每单限用一张）</div>' +
       '<div class="row2"><button id="doneBack">再改改</button><button id="doneSave">存这条串</button></div>';
 
     card.querySelector('#doneBack').addEventListener('click', function () {
