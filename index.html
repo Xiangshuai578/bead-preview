@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#f7f1e6">
-<title>配一条自己的串</title>
+<title>心如珠宝 · 配一条自己的串</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23e0a13c'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23fff6de' opacity='.85'/%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -15,66 +15,122 @@
     display:flex;flex-direction:column;
     padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);
   }
-  header{padding:10px 18px 0;display:flex;align-items:center;justify-content:space-between}
-  h1{margin:0;font-family:"Songti SC","STSong",serif;font-size:19px;letter-spacing:2px;font-weight:600}
-  .wrist{font-size:12px;color:#7a6a56;background:rgba(255,255,255,.7);border:1px solid rgba(126,104,76,.18);
-         padding:5px 11px;border-radius:999px}
+  header{padding:10px 18px 0;display:flex;align-items:flex-start;justify-content:space-between}
+  .brand{font-size:10.5px;letter-spacing:3px;color:#a08c66}
+  h1{margin:2px 0 0;font-family:"Songti SC","STSong",serif;font-size:19px;letter-spacing:2px;font-weight:600}
+  .notice-btn{font-size:11px;color:#7a6a56;background:rgba(255,255,255,.7);border:1px solid rgba(126,104,76,.18);
+              padding:5px 10px;border-radius:999px;margin-top:4px}
   .sub{padding:5px 18px 0;font-size:11px;color:#a2927a;letter-spacing:.3px}
 
   .stage{position:relative;flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0}
   canvas{display:block;touch-action:none}
 
-  .stats{display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 6px}
-  .price{font-size:30px;font-weight:600;letter-spacing:-.5px;line-height:1}
+  .stats{display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 4px}
+  .price{font-size:29px;font-weight:600;letter-spacing:-.5px;line-height:1}
   .price small{font-size:15px;font-weight:500;margin-right:1px}
-  .price .meta{display:block;font-size:11px;font-weight:400;color:#9a8a72;margin-top:5px;letter-spacing:.2px}
+  .price .meta{display:block;font-size:11px;font-weight:400;color:#9a8a72;margin-top:5px}
   .fit{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#4f6b3f;padding-bottom:5px}
   .dot{width:6px;height:6px;border-radius:50%;background:#6d9a52;box-shadow:0 0 0 3px rgba(109,154,82,.16)}
   .fit.warn{color:#a5701f}
   .fit.warn .dot{background:#c98a2e;box-shadow:0 0 0 3px rgba(201,138,46,.18)}
 
-  .mix{display:flex;gap:6px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none}
+  .mix{display:flex;gap:6px;padding:0 20px 6px;overflow-x:auto;scrollbar-width:none}
   .mix::-webkit-scrollbar{display:none}
   .mix span{flex:0 0 auto;font-size:10.5px;color:#6d5c47;background:rgba(255,255,255,.66);
             border:1px solid rgba(126,104,76,.14);padding:4px 9px;border-radius:8px}
 
-  .ops{display:flex;gap:7px;padding:0 18px 8px;overflow-x:auto;scrollbar-width:none}
+  .ops{display:flex;gap:7px;padding:0 18px 6px;overflow-x:auto;scrollbar-width:none}
   .ops::-webkit-scrollbar{display:none}
   .ops button{flex:0 0 auto;font:inherit;font-size:12px;color:#5c4a36;background:rgba(255,255,255,.8);
-              border:1px solid rgba(126,104,76,.18);border-radius:10px;padding:8px 13px}
-  .ops button:active{background:#fff}
+              border:1px solid rgba(126,104,76,.18);border-radius:10px;padding:7px 12px}
   .ops button[disabled]{opacity:.35}
 
-  .tabs{display:flex;gap:14px;padding:6px 20px 8px;font-size:12.5px;color:#9a8a72}
-  .tabs b{font-weight:600;color:#3f3226;position:relative}
-  .tabs b:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#3f3226;border-radius:2px}
+  .lbl{flex:0 0 auto;font-size:10px;color:#b3a48c;letter-spacing:2px;padding:2px 2px 0 0;align-self:center}
+  .row{display:flex;gap:12px;overflow-x:auto;padding:0 20px;scrollbar-width:none;
+       -webkit-mask-image:linear-gradient(90deg,#000 78%,rgba(0,0,0,0) 99%);
+               mask-image:linear-gradient(90deg,#000 78%,rgba(0,0,0,0) 99%)}
+  .row::-webkit-scrollbar{display:none}
+  .mats{padding-top:5px;padding-bottom:8px;font-size:13.5px;color:#9a8a72;align-items:center}
+  .mats span{opacity:.85}
+  .mats b{color:#3f3226;font-weight:600;position:relative;white-space:nowrap}
+  .mats b:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#3f3226;border-radius:2px}
+  .mats span{white-space:nowrap}
+  .vars{padding-bottom:7px;font-size:11.5px;color:#8a7a64;align-items:center}
+  .vars b{color:#5c4a36;font-weight:600;background:rgba(255,255,255,.9);border:1px solid rgba(126,104,76,.22);
+          border-radius:8px;padding:4px 9px;white-space:nowrap}
+  .vars span{white-space:nowrap;padding:4px 2px;color:#6d5c47}
 
-  .shelf{display:flex;gap:9px;padding:0 20px 10px;overflow-x:auto;scrollbar-width:none}
+  .shelf{display:flex;gap:9px;padding:0 20px 8px;overflow-x:auto;scrollbar-width:none;
+         -webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,0) 100%);
+                 mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,0) 100%)}
   .shelf::-webkit-scrollbar{display:none}
-  .tile{flex:0 0 68px;text-align:center;border:0;background:none;font:inherit;padding:0}
-  .tile .thumb{width:56px;height:56px;margin:0 auto 4px;border-radius:16px;background:linear-gradient(180deg,#fdfaf4,#f1e7d7);
+  .tile{flex:0 0 66px;text-align:center;border:0;background:none;font:inherit;padding:0;position:relative}
+  .tile .thumb{width:54px;height:54px;margin:0 auto 4px;border-radius:15px;background:linear-gradient(180deg,#fdfaf4,#f1e7d7);
                box-shadow:0 2px 6px rgba(90,66,42,.10),0 0 0 1px rgba(126,104,76,.10) inset;
                display:flex;align-items:center;justify-content:center;transition:transform .12s}
   .tile:active .thumb{transform:scale(.94)}
-  .tile .nm{font-size:10px;color:#4a3d2f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tile .pr{font-size:9px;color:#9c8b73}
-  .tile.out{opacity:.35}
+  .tile .sz{font-size:10.5px;color:#4a3d2f;font-weight:500}
+  .tile .pr{font-size:9.5px;color:#9c8b73}
 
   footer{display:flex;gap:10px;padding:2px 18px 12px}
   footer button{flex:1;height:46px;border:0;border-radius:14px;font:inherit;font-size:14.5px;font-weight:600;letter-spacing:.5px}
   #auto{background:rgba(255,255,255,.82);color:#5c4a36;box-shadow:0 0 0 1px rgba(126,104,76,.18) inset}
-  #save{background:linear-gradient(180deg,#3f3025,#2d2118);color:#f6ecdd;box-shadow:0 6px 14px rgba(58,44,30,.26)}
-  #toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);background:rgba(45,33,24,.92);color:#f6ecdd;
-         font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;transition:.22s;pointer-events:none}
+  #done{background:linear-gradient(180deg,#3f3025,#2d2118);color:#f6ecdd;box-shadow:0 6px 14px rgba(58,44,30,.26)}
+
+  /* 浮层 */
+  .sheet{position:fixed;inset:0;background:rgba(38,28,20,.42);display:none;align-items:flex-end;z-index:20}
+  .sheet.on{display:flex}
+  .sheet .panel{width:100%;background:linear-gradient(180deg,#fffdf8,#f8f1e5);border-radius:22px 22px 0 0;
+                padding:18px 20px calc(18px + env(safe-area-inset-bottom));max-height:82%;overflow:auto;
+                animation:up .24s ease-out}
+  @keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet h2{margin:0 0 2px;font-family:"Songti SC",serif;font-size:17px;letter-spacing:1px}
+  .sheet .k{font-size:11px;color:#a08c66;letter-spacing:1px}
+  .sheet p{margin:8px 0 0;font-size:12.5px;line-height:1.75;color:#5c4a36}
+  .sheet .pricebig{font-size:22px;font-weight:600;margin-top:10px}
+  .sheet .sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .sheet .sizes button{font:inherit;font-size:13px;padding:9px 14px;border-radius:11px;border:1px solid rgba(126,104,76,.2);
+                       background:#fff;color:#4a3d2f}
+  .sheet .close{position:absolute;right:18px;top:14px;font-size:13px;color:#9a8a72}
+  .panel{position:relative}
+  .photo{width:100%;height:96px;border-radius:14px;margin-top:12px;
+         background:linear-gradient(180deg,#f6efe2,#efe4d2);display:flex;align-items:center;justify-content:center;
+         font-size:11px;color:#a89478;letter-spacing:.5px;overflow:hidden}
+
+  /* 完成卡 */
+  #doneWrap{position:fixed;inset:0;background:rgba(30,22,16,.55);display:none;align-items:center;justify-content:center;z-index:30;padding:24px}
+  #doneWrap.on{display:flex}
+  .card{width:100%;max-width:330px;background:linear-gradient(180deg,#fffdf7,#f7efdf);border-radius:20px;
+        padding:26px 22px 20px;text-align:center;position:relative;animation:pop .34s cubic-bezier(.2,1.2,.4,1)}
+  @keyframes pop{from{transform:scale(.86);opacity:0}to{transform:none;opacity:1}}
+  .seal{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:#a8341f;color:#fff4e3;
+        font-family:"Songti SC",serif;font-size:15px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;
+        box-shadow:0 6px 16px rgba(168,52,31,.32);animation:seal .6s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes seal{from{transform:scale(2.4) rotate(-16deg);opacity:0}to{transform:none;opacity:1}}
+  .word{font-family:"Songti SC",serif;font-size:19px;letter-spacing:2px;line-height:1.5}
+  .word small{display:block;font-family:inherit;font-size:11px;letter-spacing:1px;color:#a08c66;margin-top:8px}
+  .statline{font-size:12.5px;color:#6d5c47;margin-top:14px;line-height:1.9}
+  .statline b{font-size:19px;color:#2c2620}
+  .card .row2{display:flex;gap:9px;margin-top:16px}
+  .card .row2 button{flex:1;height:44px;border:0;border-radius:12px;font:inherit;font-size:14px;font-weight:600}
+  #doneSave{background:linear-gradient(180deg,#3f3025,#2d2118);color:#f6ecdd}
+  #doneBack{background:#fff;color:#5c4a36;box-shadow:0 0 0 1px rgba(126,104,76,.2) inset}
+  .tip{font-size:10.5px;color:#a08c66;margin-top:12px;line-height:1.6}
+
+  #toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,10px);background:rgba(45,33,24,.92);color:#f6ecdd;
+         font-size:12.5px;padding:9px 16px;border-radius:999px;opacity:0;transition:.22s;pointer-events:none;z-index:40}
   #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <header>
-  <h1>配一条自己的串</h1>
-  <span class="wrist" id="wrist">手围 16.0 cm</span>
+  <div>
+    <div class="brand">心如珠宝</div>
+    <h1>配一条自己的串</h1>
+  </div>
+  <button class="notice-btn" id="noticeBtn">订购须知</button>
 </header>
-<div class="sub">点珠子加进串 · 拖动换位置 · 价格实时算</div>
+<div class="sub">点珠子加进串 · 长按看寓意 · 拖动换位置</div>
 
 <div class="stage"><canvas id="ring"></canvas></div>
 
@@ -95,13 +151,18 @@
   <button data-op="clear">清空</button>
 </div>
 
-<div class="tabs" id="cats"></div>
+<div class="row mats" id="mats"></div>
+<div class="row vars" id="vars"></div>
 <div class="shelf" id="shelf"></div>
 
 <footer>
   <button id="auto">一键配串</button>
-  <button id="save">保存这个设计</button>
+  <button id="done">完成这条串</button>
 </footer>
+
+<div class="sheet" id="info"><div class="panel" id="infoPanel"></div></div>
+<div class="sheet" id="noticeWrap"><div class="panel" id="noticePanel"></div></div>
+<div id="doneWrap"><div class="card" id="doneCard"></div></div>
 <div id="toast"></div>
 
 <script>
@@ -260,7 +321,13 @@ const MATERIAL = {
   turquoise: { spec: 0.36, specR: 0.30, trans: 0.06, sheen: 0.14, edge: 0.20 },
   wood:      { spec: 0.26, specR: 0.34, trans: 0.00, sheen: 0.10, edge: 0.28 },
   bodhi:     { spec: 0.34, specR: 0.28, trans: 0.08, sheen: 0.13, edge: 0.22 },
-  metal:     { spec: 1.00, specR: 0.11, trans: 0.00, sheen: 0.34, edge: 0.40 }
+  metal:     { spec: 0.95, specR: 0.12, trans: 0.00, sheen: 0.34, edge: 0.36 },
+  gold:      { spec: 1.00, specR: 0.10, trans: 0.00, sheen: 0.40, edge: 0.38 },
+  pearl:     { spec: 0.52, specR: 0.34, trans: 0.22, sheen: 0.40, edge: 0.12 },
+  crystal:   { spec: 0.96, specR: 0.13, trans: 0.72, sheen: 0.32, edge: 0.14 },
+  jade:      { spec: 0.26, specR: 0.44, trans: 0.36, sheen: 0.18, edge: 0.14 },
+  lapis:     { spec: 0.44, specR: 0.22, trans: 0.06, sheen: 0.16, edge: 0.24 },
+  stone:     { spec: 0.30, specR: 0.30, trans: 0.05, sheen: 0.12, edge: 0.20 }
 };
 
 function mat(tex) { return MATERIAL[tex] || MATERIAL.agate; }
@@ -460,7 +527,119 @@ function paintTexture(ctx, x, y, r, bead) {
     return;
   }
 
-  if (tex === 'metal') {
+  if (tex === 'pearl') {
+    // 珍珠：不是白球，是一层一层叠出来的珠光，带一点粉绿晕
+    const rnd = seeded(bead.id, 9);
+    for (let i = 0; i < 5; i++) {
+      const cx2 = x + (rnd() - 0.5) * r * 0.9;
+      const cy2 = y + (rnd() - 0.5) * r * 0.9;
+      const rr = r * (0.3 + rnd() * 0.45);
+      const g2 = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, rr);
+      g2.addColorStop(0, i % 2 ? 'rgba(255,238,240,.16)' : 'rgba(232,244,238,.14)');
+      g2.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.beginPath();
+      ctx.arc(cx2, cy2, rr, 0, Math.PI * 2);
+      ctx.fillStyle = g2;
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'crystal') {
+    const rnd = seeded(bead.id, 10);
+    // 晶体内部的解理面：几条极淡的直线，光进去会折一下
+    for (let i = 0; i < 4; i++) {
+      const a = rnd() * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(x + Math.cos(a) * r * 0.85, y + Math.sin(a) * r * 0.85);
+      ctx.lineTo(x - Math.cos(a + 0.5) * r * 0.8, y - Math.sin(a + 0.5) * r * 0.8);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.06 + rnd() * 0.10).toFixed(3) + ')';
+      ctx.lineWidth = r * (0.03 + rnd() * 0.05);
+      ctx.stroke();
+    }
+    // 绿幽灵那类里的"景"，用几团绿雾表示；其他水晶就是纯通透，雾很淡
+    if (bead.color && bead.color.toLowerCase().indexOf('3d7a58') >= 0) {
+      for (let i = 0; i < 5; i++) {
+        const cx3 = x + (rnd() - 0.5) * r * 1.1;
+        const cy3 = y + (rnd() - 0.5) * r * 1.1;
+        const rr3 = r * (0.18 + rnd() * 0.3);
+        const g3 = ctx.createRadialGradient(cx3, cy3, 0, cx3, cy3, rr3);
+        g3.addColorStop(0, 'rgba(52,120,84,.34)');
+        g3.addColorStop(1, 'rgba(52,120,84,0)');
+        ctx.beginPath();
+        ctx.arc(cx3, cy3, rr3, 0, Math.PI * 2);
+        ctx.fillStyle = g3;
+        ctx.fill();
+      }
+    }
+    for (let i = 0; i < 8; i++) {
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.8;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, r * (0.01 + rnd() * 0.016), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.28)';
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'jade') {
+    const rnd = seeded(bead.id, 11);
+    // 和田玉讲"油润"，靠大面积的絮状过渡，不能有硬线
+    for (let i = 0; i < 6; i++) {
+      const cx4 = x + (rnd() - 0.5) * r * 1.0;
+      const cy4 = y + (rnd() - 0.5) * r * 1.0;
+      const rr4 = r * (0.25 + rnd() * 0.5);
+      const g4 = ctx.createRadialGradient(cx4, cy4, 0, cx4, cy4, rr4);
+      const warm = rnd() > 0.5;
+      g4.addColorStop(0, warm ? 'rgba(255,255,245,.18)' : 'rgba(120,140,110,.14)');
+      g4.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.beginPath();
+      ctx.arc(cx4, cy4, rr4, 0, Math.PI * 2);
+      ctx.fillStyle = g4;
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'lapis') {
+    const rnd = seeded(bead.id, 12);
+    // 青金石＝深蓝底 + 金色黄铁矿点 + 白色方解石斑，白斑不能太多，多了就成次品
+    for (let i = 0; i < 16; i++) {
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.86;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, r * (0.008 + rnd() * 0.014), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(226,196,120,' + (0.45 + rnd() * 0.4).toFixed(2) + ')';
+      ctx.fill();
+    }
+    for (let i = 0; i < 3; i++) {
+      const cx5 = x + (rnd() - 0.5) * r * 1.1;
+      const cy5 = y + (rnd() - 0.5) * r * 1.1;
+      const rr5 = r * (0.08 + rnd() * 0.14);
+      ctx.beginPath();
+      ctx.arc(cx5, cy5, rr5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(238,240,245,.16)';
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'stone') {
+    const rnd = seeded(bead.id, 13);
+    // 朱砂：细颗粒感，一层一层叠的砂
+    for (let i = 0; i < 60; i++) {
+      const ang = rnd() * Math.PI * 2;
+      const dist = Math.sqrt(rnd()) * r * 0.92;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, r * (0.008 + rnd() * 0.018), 0, Math.PI * 2);
+      ctx.fillStyle = rnd() > 0.6 ? 'rgba(255,190,170,.16)' : 'rgba(70,18,20,.20)';
+      ctx.fill();
+    }
+    return;
+  }
+
+  if (tex === 'metal' || tex === 'gold') {
     // 金属不做纹理，全靠高光形状，见 drawBead
     return;
   }
@@ -840,77 +1019,3303 @@ function moveToSlot(arr, from, slot) {
 return { moveToSlot: moveToSlot };
 
 })();
-var mockBeads = (function(){
+var catalog = (function(){
 /**
- * 默认珠子库（首次启动灌入本地）。
- * 正式版：这一段由后台 /api/beads 返回，字段结构完全一致。
+ * 珠子库（自动生成，别手改）—— 数据来自朋友给的《珠宝品类》价目表。
+ * 生成：node data/parse-catalog.js && node data/gen-catalog-js.js
+ *
+ * 计价口径：按颗固定价（price 就是单颗价格，mode 固定 pcs）。
+ * 克重只是参考（d 与 rho 估算），不参与算钱。
  */
-const DEFAULT_BEADS = [
-  // 主珠：蜜蜡按克计价，密度 1.05–1.10；南红 2.6–2.7
-  { id: 'm01', name: '鸡油黄蜜蜡', cat: 'main', shape: '圆珠', d: 10, rho: 1.06, mode: 'g', price: 168, stock: 22, color: '#e0a13c', tex: 'amber' },
-  { id: 'm02', name: '白花蜜蜡', cat: 'main', shape: '圆珠', d: 10, rho: 1.06, mode: 'g', price: 238, stock: 14, color: '#efe0bd', tex: 'amber' },
-  { id: 'm03', name: '老蜜蜡', cat: 'main', shape: '圆珠', d: 10, rho: 1.08, mode: 'g', price: 320, stock: 6, color: '#b96a2a', tex: 'amber' },
-  { id: 'm04', name: '锦红南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.62, mode: 'g', price: 95, stock: 18, color: '#a8281f', tex: 'agate' },
-  { id: 'm05', name: '柿子红南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.62, mode: 'g', price: 65, stock: 26, color: '#c04a2c', tex: 'agate' },
-  { id: 'm06', name: '樱桃红南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.62, mode: 'g', price: 42, stock: 30, color: '#cf6a63', tex: 'agate' },
-  { id: 'm07', name: '冰飘南红', cat: 'main', shape: '圆珠', d: 8, rho: 2.6, mode: 'g', price: 30, stock: 24, color: '#d99a92', tex: 'agate' },
-  { id: 'm08', name: '高瓷蓝绿松', cat: 'main', shape: '圆珠', d: 8, rho: 2.7, mode: 'g', price: 180, stock: 8, color: '#2f7f96', tex: 'turquoise' },
-  { id: 'm09', name: '菜籽黄绿松', cat: 'main', shape: '圆珠', d: 8, rho: 2.7, mode: 'g', price: 60, stock: 12, color: '#93a24a', tex: 'turquoise' },
-  { id: 'm10', name: '小叶紫檀', cat: 'main', shape: '圆珠', d: 8, rho: 1.1, mode: 'g', price: 9, stock: 40, color: '#5a2d24', tex: 'wood' },
-  { id: 'm11', name: '沉香', cat: 'main', shape: '圆珠', d: 8, rho: 0.95, mode: 'g', price: 34, stock: 10, color: '#6b4a2f', tex: 'wood' },
-  { id: 'm12', name: '星月菩提', cat: 'main', shape: '圆珠', d: 8, rho: 1.2, mode: 'g', price: 5, stock: 50, color: '#e6d6b4', tex: 'bodhi' },
-
-  // 隔珠 / 隔片
-  { id: 's01', name: '蜜蜡隔片', cat: 'spacer', shape: '隔片', d: 4, rho: 1.06, mode: 'pcs', price: 6, stock: 60, color: '#e3b45e', tex: 'amber', vol: 0.35 },
-  { id: 's02', name: '南红小隔珠', cat: 'spacer', shape: '圆珠', d: 6, rho: 2.62, mode: 'g', price: 40, stock: 34, color: '#b23026', tex: 'agate' },
-  { id: 's03', name: '银隔片', cat: 'spacer', shape: '隔片', d: 4, rho: 10.5, mode: 'pcs', price: 8, stock: 48, color: '#c2b49a', tex: 'metal', vol: 0.35 },
-  { id: 's04', name: '椰壳隔片', cat: 'spacer', shape: '隔片', d: 5, rho: 1.2, mode: 'pcs', price: 3, stock: 70, color: '#4a3527', tex: 'wood', vol: 0.35 },
-
-  // 配件
-  { id: 'a01', name: '蜜蜡三通', cat: 'acc', shape: '三通', d: 10, rho: 1.06, mode: 'pcs', price: 120, stock: 9, color: '#dfa94f', tex: 'amber' },
-  { id: 'a02', name: '南红佛头', cat: 'acc', shape: '佛头', d: 10, rho: 2.62, mode: 'pcs', price: 88, stock: 7, color: '#a8281f', tex: 'agate' },
-  { id: 'a03', name: '弟子珠', cat: 'acc', shape: '小珠', d: 5, rho: 2.62, mode: 'pcs', price: 5, stock: 40, color: '#c04a2c', tex: 'agate', hang: true, vol: 0.9 },
-  { id: 'a04', name: '银跑环', cat: 'acc', shape: '跑环', d: 8, rho: 10.5, mode: 'pcs', price: 25, stock: 16, color: '#c2b49a', tex: 'metal' }
-];
-
-/** 默认设计：蜜蜡为主、南红点缀、三通收口 */
-const DEFAULT_DESIGN = ['m01', 'm04', 's01', 'm02', 'm05', 's02', 'm01', 'm06', 's03', 'm07', 'm01', 'm05',
-  's01', 'm10', 'm04', 'm06', 's02', 'm01', 'm05', 'a01', 'm02'];
-
-return {
-  DEFAULT_BEADS: DEFAULT_BEADS,
-  DEFAULT_DESIGN: DEFAULT_DESIGN
+const CATALOG = {
+ "generatedAt": "2026-12-04T01:03:44.002Z",
+ "count": 139,
+ "materials": [
+  {
+   "material": "蜜蜡",
+   "tex": "amber",
+   "title": "蜜蜡",
+   "origin": "波罗的海沿岸（俄料、乌料为主），树脂化石，形成要千万年",
+   "meaning": "温润安神，传统里主\"辟邪护身\"，黄为财、白为净",
+   "variants": [
+    {
+     "variant": "老蜡圆珠",
+     "color": "#8f5c26",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 120,
+       "id": "s001"
+      },
+      {
+       "d": 8,
+       "price": 220,
+       "id": "s002"
+      },
+      {
+       "d": 10,
+       "price": 360,
+       "id": "s003"
+      },
+      {
+       "d": 12,
+       "price": 520,
+       "id": "s004"
+      },
+      {
+       "d": 14,
+       "price": 750,
+       "id": "s005"
+      }
+     ]
+    },
+    {
+     "variant": "鸡油黄圆珠",
+     "color": "#e2a63c",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 90,
+       "id": "s006"
+      },
+      {
+       "d": 8,
+       "price": 170,
+       "id": "s007"
+      },
+      {
+       "d": 10,
+       "price": 280,
+       "id": "s008"
+      },
+      {
+       "d": 12,
+       "price": 420,
+       "id": "s009"
+      },
+      {
+       "d": 14,
+       "price": 600,
+       "id": "s010"
+      }
+     ]
+    },
+    {
+     "variant": "白蜡圆珠",
+     "color": "#efe2c4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 100,
+       "id": "s011"
+      },
+      {
+       "d": 8,
+       "price": 190,
+       "id": "s012"
+      },
+      {
+       "d": 10,
+       "price": 310,
+       "id": "s013"
+      },
+      {
+       "d": 12,
+       "price": 450,
+       "id": "s014"
+      },
+      {
+       "d": 14,
+       "price": 650,
+       "id": "s015"
+      }
+     ]
+    },
+    {
+     "variant": "花蜡老型",
+     "color": "#c69a55",
+     "shape": "老型",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 130,
+       "id": "s016"
+      },
+      {
+       "d": 8,
+       "price": 240,
+       "id": "s017"
+      },
+      {
+       "d": 10,
+       "price": 390,
+       "id": "s018"
+      },
+      {
+       "d": 12,
+       "price": 560,
+       "id": "s019"
+      },
+      {
+       "d": 14,
+       "price": 790,
+       "id": "s020"
+      }
+     ]
+    },
+    {
+     "variant": "花珀圆珠",
+     "color": "#d9a94e",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 80,
+       "id": "s021"
+      },
+      {
+       "d": 8,
+       "price": 150,
+       "id": "s022"
+      },
+      {
+       "d": 10,
+       "price": 250,
+       "id": "s023"
+      },
+      {
+       "d": 12,
+       "price": 370,
+       "id": "s024"
+      },
+      {
+       "d": 14,
+       "price": 530,
+       "id": "s025"
+      }
+     ]
+    },
+    {
+     "variant": "金珀圆珠",
+     "color": "#e6bf6a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 60,
+       "id": "s026"
+      },
+      {
+       "d": 8,
+       "price": 110,
+       "id": "s027"
+      },
+      {
+       "d": 10,
+       "price": 180,
+       "id": "s028"
+      },
+      {
+       "d": 12,
+       "price": 260,
+       "id": "s029"
+      },
+      {
+       "d": 14,
+       "price": 380,
+       "id": "s030"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "南红",
+   "tex": "agate",
+   "title": "南红",
+   "origin": "四川凉山、云南保山，玛瑙中的朱砂红料",
+   "meaning": "朱红主气血压得住，老话\"红养人\"，本命年最常见的守护色",
+   "variants": [
+    {
+     "variant": "火焰纹南红",
+     "color": "#ae3527",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 35,
+       "id": "s031"
+      },
+      {
+       "d": 8,
+       "price": 65,
+       "id": "s032"
+      },
+      {
+       "d": 10,
+       "price": 110,
+       "id": "s033"
+      },
+      {
+       "d": 12,
+       "price": 170,
+       "id": "s034"
+      },
+      {
+       "d": 14,
+       "price": 240,
+       "id": "s035"
+      }
+     ]
+    },
+    {
+     "variant": "锦红",
+     "color": "#a3201a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 45,
+       "id": "s036"
+      },
+      {
+       "d": 8,
+       "price": 85,
+       "id": "s037"
+      },
+      {
+       "d": 10,
+       "price": 145,
+       "id": "s038"
+      },
+      {
+       "d": 12,
+       "price": 210,
+       "id": "s039"
+      },
+      {
+       "d": 14,
+       "price": 300,
+       "id": "s040"
+      }
+     ]
+    },
+    {
+     "variant": "冰飘南红",
+     "color": "#d8a49b",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 20,
+       "id": "s041"
+      },
+      {
+       "d": 8,
+       "price": 38,
+       "id": "s042"
+      },
+      {
+       "d": 10,
+       "price": 65,
+       "id": "s043"
+      },
+      {
+       "d": 12,
+       "price": 95,
+       "id": "s044"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "天然珍珠",
+   "tex": "pearl",
+   "title": "淡水珍珠",
+   "origin": "浙江诸暨、湖南等地淡水养殖",
+   "meaning": "圆润柔和，主姻缘与温婉，送长辈送自己都稳",
+   "variants": [
+    {
+     "variant": "珍珠",
+     "color": "#f0e9dd",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 4,
+       "price": 15,
+       "id": "s045"
+      },
+      {
+       "d": 5,
+       "price": 22,
+       "id": "s046"
+      },
+      {
+       "d": 6,
+       "price": 32,
+       "id": "s047"
+      },
+      {
+       "d": 8,
+       "price": 55,
+       "id": "s048"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "绿幽灵",
+   "tex": "crystal",
+   "title": "水晶",
+   "origin": "巴西、乌拉圭、国内东海等地天然水晶矿",
+   "meaning": "通透见心，绿幽灵主财，茶晶主定，白水晶主清",
+   "variants": [
+    {
+     "variant": "绿幽灵",
+     "color": "#3d7a58",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 25,
+       "id": "s049"
+      },
+      {
+       "d": 8,
+       "price": 45,
+       "id": "s050"
+      },
+      {
+       "d": 10,
+       "price": 75,
+       "id": "s051"
+      },
+      {
+       "d": 12,
+       "price": 110,
+       "id": "s052"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "朱砂",
+   "tex": "stone",
+   "title": "朱砂",
+   "origin": "贵州万山、湖南凤凰，硫化汞矿石",
+   "meaning": "正统的\"镇\"，辟邪压惊，民间婚嫁常用",
+   "variants": [
+    {
+     "variant": "紫金砂",
+     "color": "#6d2b38",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 18,
+       "id": "s053"
+      },
+      {
+       "d": 8,
+       "price": 32,
+       "id": "s054"
+      },
+      {
+       "d": 10,
+       "price": 50,
+       "id": "s055"
+      }
+     ]
+    },
+    {
+     "variant": "帝王砂",
+     "color": "#ab2f2b",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 28,
+       "id": "s056"
+      },
+      {
+       "d": 8,
+       "price": 48,
+       "id": "s057"
+      },
+      {
+       "d": 10,
+       "price": 78,
+       "id": "s058"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "茶晶",
+   "tex": "crystal",
+   "title": "水晶",
+   "origin": "巴西、乌拉圭、国内东海等地天然水晶矿",
+   "meaning": "通透见心，绿幽灵主财，茶晶主定，白水晶主清",
+   "variants": [
+    {
+     "variant": "茶晶",
+     "color": "#8b6a4c",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 12,
+       "id": "s059"
+      },
+      {
+       "d": 8,
+       "price": 22,
+       "id": "s060"
+      },
+      {
+       "d": 10,
+       "price": 35,
+       "id": "s061"
+      },
+      {
+       "d": 12,
+       "price": 50,
+       "id": "s062"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "白水晶",
+   "tex": "crystal",
+   "title": "水晶",
+   "origin": "巴西、乌拉圭、国内东海等地天然水晶矿",
+   "meaning": "通透见心，绿幽灵主财，茶晶主定，白水晶主清",
+   "variants": [
+    {
+     "variant": "白水晶",
+     "color": "#e8eef2",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 8,
+       "id": "s063"
+      },
+      {
+       "d": 8,
+       "price": 15,
+       "id": "s064"
+      },
+      {
+       "d": 10,
+       "price": 25,
+       "id": "s065"
+      },
+      {
+       "d": 12,
+       "price": 36,
+       "id": "s066"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "和田玉",
+   "tex": "jade",
+   "title": "和田玉",
+   "origin": "新疆和田、且末、俄料青海料",
+   "meaning": "温润以德，玉养人；白玉主净，晴水主静",
+   "variants": [
+    {
+     "variant": "菠菜绿",
+     "color": "#3f6b47",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 35,
+       "id": "s067"
+      },
+      {
+       "d": 8,
+       "price": 60,
+       "id": "s068"
+      },
+      {
+       "d": 10,
+       "price": 95,
+       "id": "s069"
+      },
+      {
+       "d": 12,
+       "price": 135,
+       "id": "s070"
+      }
+     ]
+    },
+    {
+     "variant": "果绿",
+     "color": "#83a04b",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 30,
+       "id": "s071"
+      },
+      {
+       "d": 8,
+       "price": 52,
+       "id": "s072"
+      },
+      {
+       "d": 10,
+       "price": 82,
+       "id": "s073"
+      },
+      {
+       "d": 12,
+       "price": 115,
+       "id": "s074"
+      }
+     ]
+    },
+    {
+     "variant": "晴水",
+     "color": "#a3c6bf",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 40,
+       "id": "s075"
+      },
+      {
+       "d": 8,
+       "price": 70,
+       "id": "s076"
+      },
+      {
+       "d": 10,
+       "price": 110,
+       "id": "s077"
+      },
+      {
+       "d": 12,
+       "price": 160,
+       "id": "s078"
+      }
+     ]
+    },
+    {
+     "variant": "白玉",
+     "color": "#eae5d7",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 25,
+       "id": "s079"
+      },
+      {
+       "d": 8,
+       "price": 45,
+       "id": "s080"
+      },
+      {
+       "d": 10,
+       "price": 70,
+       "id": "s081"
+      },
+      {
+       "d": 12,
+       "price": 100,
+       "id": "s082"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "绿松石",
+   "tex": "turquoise",
+   "title": "绿松石",
+   "origin": "湖北十堰、竹山，西藏与美洲矿",
+   "meaning": "天空之色，藏地视为护身石，主平安",
+   "variants": [
+    {
+     "variant": "绿松石原矿",
+     "color": "#3e8b8d",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 4,
+       "price": 22,
+       "id": "s083"
+      },
+      {
+       "d": 6,
+       "price": 40,
+       "id": "s084"
+      },
+      {
+       "d": 8,
+       "price": 70,
+       "id": "s085"
+      },
+      {
+       "d": 10,
+       "price": 105,
+       "id": "s086"
+      }
+     ]
+    },
+    {
+     "variant": "美松",
+     "color": "#2b7fb5",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 4,
+       "price": 35,
+       "id": "s087"
+      },
+      {
+       "d": 6,
+       "price": 65,
+       "id": "s088"
+      },
+      {
+       "d": 8,
+       "price": 110,
+       "id": "s089"
+      },
+      {
+       "d": 10,
+       "price": 165,
+       "id": "s090"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "沉香",
+   "tex": "wood",
+   "title": "沉香",
+   "origin": "海南、越南、印尼等地结香木",
+   "meaning": "静心凝神，一炉沉香一炉禅",
+   "variants": [
+    {
+     "variant": "沉香珠",
+     "color": "#5a4330",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 65,
+       "id": "s091"
+      },
+      {
+       "d": 8,
+       "price": 115,
+       "id": "s092"
+      },
+      {
+       "d": 10,
+       "price": 180,
+       "id": "s093"
+      },
+      {
+       "d": 12,
+       "price": 260,
+       "id": "s094"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "青金石",
+   "tex": "lapis",
+   "title": "青金石",
+   "origin": "阿富汗巴达赫尚矿区",
+   "meaning": "\"帝王青\"，主智慧与决断，古时画佛首用色",
+   "variants": [
+    {
+     "variant": "青金石圆珠",
+     "color": "#23356a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 18,
+       "id": "s095"
+      },
+      {
+       "d": 7,
+       "price": 25,
+       "id": "s096"
+      },
+      {
+       "d": 8,
+       "price": 35,
+       "id": "s097"
+      },
+      {
+       "d": 9,
+       "price": 45,
+       "id": "s098"
+      },
+      {
+       "d": 10,
+       "price": 58,
+       "id": "s099"
+      }
+     ]
+    },
+    {
+     "variant": "青金石老型珠",
+     "color": "#23356a",
+     "shape": "老型",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 22,
+       "id": "s100"
+      },
+      {
+       "d": 7,
+       "price": 30,
+       "id": "s101"
+      },
+      {
+       "d": 8,
+       "price": 42,
+       "id": "s102"
+      },
+      {
+       "d": 9,
+       "price": 53,
+       "id": "s103"
+      },
+      {
+       "d": 10,
+       "price": 68,
+       "id": "s104"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "S925银配件",
+   "tex": "metal",
+   "title": "S925银",
+   "origin": "925纯银，含银量92.5%",
+   "meaning": "银主清，做隔片压色最稳；久戴会氧化，可返厂补色",
+   "variants": [
+    {
+     "variant": "S925银圆珠",
+     "color": "#c9c2b4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 3,
+       "price": 6,
+       "id": "s105"
+      },
+      {
+       "d": 4,
+       "price": 9,
+       "id": "s106"
+      },
+      {
+       "d": 5,
+       "price": 13,
+       "id": "s107"
+      }
+     ]
+    },
+    {
+     "variant": "S925银隔片",
+     "color": "#c9c2b4",
+     "shape": "隔片",
+     "sizes": [
+      {
+       "d": 1,
+       "price": 2,
+       "id": "s108"
+      },
+      {
+       "d": 2,
+       "price": 3,
+       "id": "s109"
+      },
+      {
+       "d": 3,
+       "price": 4.5,
+       "id": "s110"
+      }
+     ]
+    },
+    {
+     "variant": "S925银桶珠",
+     "color": "#c9c2b4",
+     "shape": "桶珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 18,
+       "id": "s111"
+      }
+     ]
+    },
+    {
+     "variant": "S925银卡环",
+     "color": "#c9c2b4",
+     "shape": "跑环",
+     "sizes": [
+      {
+       "d": 4,
+       "price": 12,
+       "id": "s112"
+      }
+     ]
+    },
+    {
+     "variant": "S925银跑环",
+     "color": "#c9c2b4",
+     "shape": "跑环",
+     "sizes": [
+      {
+       "d": 8,
+       "price": 22,
+       "id": "s113"
+      }
+     ]
+    },
+    {
+     "variant": "S925银三通",
+     "color": "#c9c2b4",
+     "shape": "三通",
+     "sizes": [
+      {
+       "d": 10,
+       "price": 35,
+       "id": "s114"
+      }
+     ]
+    },
+    {
+     "variant": "S925银南瓜珠",
+     "color": "#c9c2b4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 16,
+       "id": "s115"
+      }
+     ]
+    },
+    {
+     "variant": "S925银回纹珠",
+     "color": "#c9c2b4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 20,
+       "id": "s116"
+      }
+     ]
+    },
+    {
+     "variant": "S925银莲花珠",
+     "color": "#c9c2b4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 17,
+       "id": "s117"
+      }
+     ]
+    },
+    {
+     "variant": "S925银麻花隔珠",
+     "color": "#c9c2b4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 7,
+       "id": "s118"
+      }
+     ]
+    },
+    {
+     "variant": "S925银菱形珠",
+     "color": "#c9c2b4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 11,
+       "id": "s119"
+      }
+     ]
+    },
+    {
+     "variant": "S925银笑脸珠",
+     "color": "#c9c2b4",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 15,
+       "id": "s120"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "material": "18K金配件",
+   "tex": "gold",
+   "title": "18K金",
+   "origin": "含金量75%的合金，硬度和颜色都稳",
+   "meaning": "金气提亮整串，跑环、隔片用金最显贵",
+   "variants": [
+    {
+     "variant": "18K金圆珠",
+     "color": "#d9b26a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 3,
+       "price": 16,
+       "id": "s121"
+      },
+      {
+       "d": 4,
+       "price": 22,
+       "id": "s122"
+      }
+     ]
+    },
+    {
+     "variant": "18K金蹦迪珠",
+     "color": "#d9b26a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 2,
+       "price": 12,
+       "id": "s123"
+      },
+      {
+       "d": 3,
+       "price": 18,
+       "id": "s124"
+      }
+     ]
+    },
+    {
+     "variant": "18K金平隔片",
+     "color": "#d9b26a",
+     "shape": "隔片",
+     "sizes": [
+      {
+       "d": 1,
+       "price": 5,
+       "id": "s125"
+      },
+      {
+       "d": 2,
+       "price": 7,
+       "id": "s126"
+      },
+      {
+       "d": 3,
+       "price": 9,
+       "id": "s127"
+      }
+     ]
+    },
+    {
+     "variant": "18K金飞碟隔片",
+     "color": "#d9b26a",
+     "shape": "隔片",
+     "sizes": [
+      {
+       "d": 3,
+       "price": 11,
+       "id": "s128"
+      }
+     ]
+    },
+    {
+     "variant": "18K金素圈跑环",
+     "color": "#d9b26a",
+     "shape": "跑环",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 28,
+       "id": "s129"
+      }
+     ]
+    },
+    {
+     "variant": "18K金雕花跑环",
+     "color": "#d9b26a",
+     "shape": "跑环",
+     "sizes": [
+      {
+       "d": 7,
+       "price": 38,
+       "id": "s130"
+      }
+     ]
+    },
+    {
+     "variant": "18K金桶珠",
+     "color": "#d9b26a",
+     "shape": "桶珠",
+     "sizes": [
+      {
+       "d": 4,
+       "price": 25,
+       "id": "s131"
+      },
+      {
+       "d": 6,
+       "price": 33,
+       "id": "s132"
+      }
+     ]
+    },
+    {
+     "variant": "18K金南瓜珠",
+     "color": "#d9b26a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 5,
+       "price": 24,
+       "id": "s133"
+      }
+     ]
+    },
+    {
+     "variant": "18K金莲花珠",
+     "color": "#d9b26a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 5,
+       "price": 22,
+       "id": "s134"
+      }
+     ]
+    },
+    {
+     "variant": "18K金回纹珠",
+     "color": "#d9b26a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 6,
+       "price": 29,
+       "id": "s135"
+      }
+     ]
+    },
+    {
+     "variant": "18K金麻花隔珠",
+     "color": "#d9b26a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 3,
+       "price": 10,
+       "id": "s136"
+      }
+     ]
+    },
+    {
+     "variant": "18K金菱形珠",
+     "color": "#d9b26a",
+     "shape": "圆珠",
+     "sizes": [
+      {
+       "d": 4,
+       "price": 18,
+       "id": "s137"
+      }
+     ]
+    },
+    {
+     "variant": "18K金卡环",
+     "color": "#d9b26a",
+     "shape": "跑环",
+     "sizes": [
+      {
+       "d": 3,
+       "price": 20,
+       "id": "s138"
+      },
+      {
+       "d": 5,
+       "price": 26,
+       "id": "s139"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "skus": [
+  {
+   "id": "s001",
+   "name": "老蜡圆珠",
+   "variant": "老蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 120,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#8f5c26",
+   "cat": "main",
+   "stock": 20
+  },
+  {
+   "id": "s002",
+   "name": "老蜡圆珠",
+   "variant": "老蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 220,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#8f5c26",
+   "cat": "main",
+   "stock": 27
+  },
+  {
+   "id": "s003",
+   "name": "老蜡圆珠",
+   "variant": "老蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 360,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#8f5c26",
+   "cat": "main",
+   "stock": 34
+  },
+  {
+   "id": "s004",
+   "name": "老蜡圆珠",
+   "variant": "老蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 520,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#8f5c26",
+   "cat": "main",
+   "stock": 41
+  },
+  {
+   "id": "s005",
+   "name": "老蜡圆珠",
+   "variant": "老蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 14,
+   "price": 750,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#8f5c26",
+   "cat": "main",
+   "stock": 48
+  },
+  {
+   "id": "s006",
+   "name": "鸡油黄圆珠",
+   "variant": "鸡油黄圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 90,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e2a63c",
+   "cat": "main",
+   "stock": 55
+  },
+  {
+   "id": "s007",
+   "name": "鸡油黄圆珠",
+   "variant": "鸡油黄圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 170,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e2a63c",
+   "cat": "main",
+   "stock": 22
+  },
+  {
+   "id": "s008",
+   "name": "鸡油黄圆珠",
+   "variant": "鸡油黄圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 280,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e2a63c",
+   "cat": "main",
+   "stock": 29
+  },
+  {
+   "id": "s009",
+   "name": "鸡油黄圆珠",
+   "variant": "鸡油黄圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 420,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e2a63c",
+   "cat": "main",
+   "stock": 36
+  },
+  {
+   "id": "s010",
+   "name": "鸡油黄圆珠",
+   "variant": "鸡油黄圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 14,
+   "price": 600,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e2a63c",
+   "cat": "main",
+   "stock": 43
+  },
+  {
+   "id": "s011",
+   "name": "白蜡圆珠",
+   "variant": "白蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 100,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#efe2c4",
+   "cat": "main",
+   "stock": 50
+  },
+  {
+   "id": "s012",
+   "name": "白蜡圆珠",
+   "variant": "白蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 190,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#efe2c4",
+   "cat": "main",
+   "stock": 57
+  },
+  {
+   "id": "s013",
+   "name": "白蜡圆珠",
+   "variant": "白蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 310,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#efe2c4",
+   "cat": "main",
+   "stock": 24
+  },
+  {
+   "id": "s014",
+   "name": "白蜡圆珠",
+   "variant": "白蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 450,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#efe2c4",
+   "cat": "main",
+   "stock": 31
+  },
+  {
+   "id": "s015",
+   "name": "白蜡圆珠",
+   "variant": "白蜡圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 14,
+   "price": 650,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#efe2c4",
+   "cat": "main",
+   "stock": 38
+  },
+  {
+   "id": "s016",
+   "name": "花蜡老型",
+   "variant": "花蜡老型",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "老型",
+   "d": 6,
+   "price": 130,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#c69a55",
+   "cat": "main",
+   "stock": 45
+  },
+  {
+   "id": "s017",
+   "name": "花蜡老型",
+   "variant": "花蜡老型",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "老型",
+   "d": 8,
+   "price": 240,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#c69a55",
+   "cat": "main",
+   "stock": 52
+  },
+  {
+   "id": "s018",
+   "name": "花蜡老型",
+   "variant": "花蜡老型",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "老型",
+   "d": 10,
+   "price": 390,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#c69a55",
+   "cat": "main",
+   "stock": 59
+  },
+  {
+   "id": "s019",
+   "name": "花蜡老型",
+   "variant": "花蜡老型",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "老型",
+   "d": 12,
+   "price": 560,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#c69a55",
+   "cat": "main",
+   "stock": 26
+  },
+  {
+   "id": "s020",
+   "name": "花蜡老型",
+   "variant": "花蜡老型",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "老型",
+   "d": 14,
+   "price": 790,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#c69a55",
+   "cat": "main",
+   "stock": 33
+  },
+  {
+   "id": "s021",
+   "name": "花珀圆珠",
+   "variant": "花珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 80,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#d9a94e",
+   "cat": "main",
+   "stock": 40
+  },
+  {
+   "id": "s022",
+   "name": "花珀圆珠",
+   "variant": "花珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 150,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#d9a94e",
+   "cat": "main",
+   "stock": 47
+  },
+  {
+   "id": "s023",
+   "name": "花珀圆珠",
+   "variant": "花珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 250,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#d9a94e",
+   "cat": "main",
+   "stock": 54
+  },
+  {
+   "id": "s024",
+   "name": "花珀圆珠",
+   "variant": "花珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 370,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#d9a94e",
+   "cat": "main",
+   "stock": 21
+  },
+  {
+   "id": "s025",
+   "name": "花珀圆珠",
+   "variant": "花珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 14,
+   "price": 530,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#d9a94e",
+   "cat": "main",
+   "stock": 28
+  },
+  {
+   "id": "s026",
+   "name": "金珀圆珠",
+   "variant": "金珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 60,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e6bf6a",
+   "cat": "main",
+   "stock": 35
+  },
+  {
+   "id": "s027",
+   "name": "金珀圆珠",
+   "variant": "金珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 110,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e6bf6a",
+   "cat": "main",
+   "stock": 42
+  },
+  {
+   "id": "s028",
+   "name": "金珀圆珠",
+   "variant": "金珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 180,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e6bf6a",
+   "cat": "main",
+   "stock": 49
+  },
+  {
+   "id": "s029",
+   "name": "金珀圆珠",
+   "variant": "金珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 260,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e6bf6a",
+   "cat": "main",
+   "stock": 56
+  },
+  {
+   "id": "s030",
+   "name": "金珀圆珠",
+   "variant": "金珀圆珠",
+   "material": "蜜蜡",
+   "tex": "amber",
+   "shape": "圆珠",
+   "d": 14,
+   "price": 380,
+   "mode": "pcs",
+   "rho": 1.06,
+   "color": "#e6bf6a",
+   "cat": "main",
+   "stock": 23
+  },
+  {
+   "id": "s031",
+   "name": "火焰纹南红",
+   "variant": "火焰纹南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 35,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#ae3527",
+   "cat": "main",
+   "stock": 30
+  },
+  {
+   "id": "s032",
+   "name": "火焰纹南红",
+   "variant": "火焰纹南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 65,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#ae3527",
+   "cat": "main",
+   "stock": 37
+  },
+  {
+   "id": "s033",
+   "name": "火焰纹南红",
+   "variant": "火焰纹南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 110,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#ae3527",
+   "cat": "main",
+   "stock": 44
+  },
+  {
+   "id": "s034",
+   "name": "火焰纹南红",
+   "variant": "火焰纹南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 170,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#ae3527",
+   "cat": "main",
+   "stock": 51
+  },
+  {
+   "id": "s035",
+   "name": "火焰纹南红",
+   "variant": "火焰纹南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 14,
+   "price": 240,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#ae3527",
+   "cat": "main",
+   "stock": 58
+  },
+  {
+   "id": "s036",
+   "name": "锦红",
+   "variant": "锦红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 45,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#a3201a",
+   "cat": "main",
+   "stock": 25
+  },
+  {
+   "id": "s037",
+   "name": "锦红",
+   "variant": "锦红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 85,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#a3201a",
+   "cat": "main",
+   "stock": 32
+  },
+  {
+   "id": "s038",
+   "name": "锦红",
+   "variant": "锦红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 145,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#a3201a",
+   "cat": "main",
+   "stock": 39
+  },
+  {
+   "id": "s039",
+   "name": "锦红",
+   "variant": "锦红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 210,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#a3201a",
+   "cat": "main",
+   "stock": 46
+  },
+  {
+   "id": "s040",
+   "name": "锦红",
+   "variant": "锦红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 14,
+   "price": 300,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#a3201a",
+   "cat": "main",
+   "stock": 53
+  },
+  {
+   "id": "s041",
+   "name": "冰飘南红",
+   "variant": "冰飘南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 20,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#d8a49b",
+   "cat": "main",
+   "stock": 20
+  },
+  {
+   "id": "s042",
+   "name": "冰飘南红",
+   "variant": "冰飘南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 38,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#d8a49b",
+   "cat": "main",
+   "stock": 27
+  },
+  {
+   "id": "s043",
+   "name": "冰飘南红",
+   "variant": "冰飘南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 65,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#d8a49b",
+   "cat": "main",
+   "stock": 34
+  },
+  {
+   "id": "s044",
+   "name": "冰飘南红",
+   "variant": "冰飘南红",
+   "material": "南红",
+   "tex": "agate",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 95,
+   "mode": "pcs",
+   "rho": 2.62,
+   "color": "#d8a49b",
+   "cat": "main",
+   "stock": 41
+  },
+  {
+   "id": "s045",
+   "name": "珍珠",
+   "variant": "珍珠",
+   "material": "天然珍珠",
+   "tex": "pearl",
+   "shape": "圆珠",
+   "d": 4,
+   "price": 15,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#f0e9dd",
+   "cat": "main",
+   "stock": 48
+  },
+  {
+   "id": "s046",
+   "name": "珍珠",
+   "variant": "珍珠",
+   "material": "天然珍珠",
+   "tex": "pearl",
+   "shape": "圆珠",
+   "d": 5,
+   "price": 22,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#f0e9dd",
+   "cat": "main",
+   "stock": 55
+  },
+  {
+   "id": "s047",
+   "name": "珍珠",
+   "variant": "珍珠",
+   "material": "天然珍珠",
+   "tex": "pearl",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 32,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#f0e9dd",
+   "cat": "main",
+   "stock": 22
+  },
+  {
+   "id": "s048",
+   "name": "珍珠",
+   "variant": "珍珠",
+   "material": "天然珍珠",
+   "tex": "pearl",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 55,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#f0e9dd",
+   "cat": "main",
+   "stock": 29
+  },
+  {
+   "id": "s049",
+   "name": "绿幽灵",
+   "variant": "绿幽灵",
+   "material": "绿幽灵",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 25,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#3d7a58",
+   "cat": "main",
+   "stock": 36
+  },
+  {
+   "id": "s050",
+   "name": "绿幽灵",
+   "variant": "绿幽灵",
+   "material": "绿幽灵",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 45,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#3d7a58",
+   "cat": "main",
+   "stock": 43
+  },
+  {
+   "id": "s051",
+   "name": "绿幽灵",
+   "variant": "绿幽灵",
+   "material": "绿幽灵",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 75,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#3d7a58",
+   "cat": "main",
+   "stock": 50
+  },
+  {
+   "id": "s052",
+   "name": "绿幽灵",
+   "variant": "绿幽灵",
+   "material": "绿幽灵",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 110,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#3d7a58",
+   "cat": "main",
+   "stock": 57
+  },
+  {
+   "id": "s053",
+   "name": "紫金砂",
+   "variant": "紫金砂",
+   "material": "朱砂",
+   "tex": "stone",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 18,
+   "mode": "pcs",
+   "rho": 5.1,
+   "color": "#6d2b38",
+   "cat": "main",
+   "stock": 24
+  },
+  {
+   "id": "s054",
+   "name": "紫金砂",
+   "variant": "紫金砂",
+   "material": "朱砂",
+   "tex": "stone",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 32,
+   "mode": "pcs",
+   "rho": 5.1,
+   "color": "#6d2b38",
+   "cat": "main",
+   "stock": 31
+  },
+  {
+   "id": "s055",
+   "name": "紫金砂",
+   "variant": "紫金砂",
+   "material": "朱砂",
+   "tex": "stone",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 50,
+   "mode": "pcs",
+   "rho": 5.1,
+   "color": "#6d2b38",
+   "cat": "main",
+   "stock": 38
+  },
+  {
+   "id": "s056",
+   "name": "帝王砂",
+   "variant": "帝王砂",
+   "material": "朱砂",
+   "tex": "stone",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 28,
+   "mode": "pcs",
+   "rho": 5.1,
+   "color": "#ab2f2b",
+   "cat": "main",
+   "stock": 45
+  },
+  {
+   "id": "s057",
+   "name": "帝王砂",
+   "variant": "帝王砂",
+   "material": "朱砂",
+   "tex": "stone",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 48,
+   "mode": "pcs",
+   "rho": 5.1,
+   "color": "#ab2f2b",
+   "cat": "main",
+   "stock": 52
+  },
+  {
+   "id": "s058",
+   "name": "帝王砂",
+   "variant": "帝王砂",
+   "material": "朱砂",
+   "tex": "stone",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 78,
+   "mode": "pcs",
+   "rho": 5.1,
+   "color": "#ab2f2b",
+   "cat": "main",
+   "stock": 59
+  },
+  {
+   "id": "s059",
+   "name": "茶晶",
+   "variant": "茶晶",
+   "material": "茶晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 12,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#8b6a4c",
+   "cat": "main",
+   "stock": 26
+  },
+  {
+   "id": "s060",
+   "name": "茶晶",
+   "variant": "茶晶",
+   "material": "茶晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 22,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#8b6a4c",
+   "cat": "main",
+   "stock": 33
+  },
+  {
+   "id": "s061",
+   "name": "茶晶",
+   "variant": "茶晶",
+   "material": "茶晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 35,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#8b6a4c",
+   "cat": "main",
+   "stock": 40
+  },
+  {
+   "id": "s062",
+   "name": "茶晶",
+   "variant": "茶晶",
+   "material": "茶晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 50,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#8b6a4c",
+   "cat": "main",
+   "stock": 47
+  },
+  {
+   "id": "s063",
+   "name": "白水晶",
+   "variant": "白水晶",
+   "material": "白水晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 8,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#e8eef2",
+   "cat": "main",
+   "stock": 54
+  },
+  {
+   "id": "s064",
+   "name": "白水晶",
+   "variant": "白水晶",
+   "material": "白水晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 15,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#e8eef2",
+   "cat": "main",
+   "stock": 21
+  },
+  {
+   "id": "s065",
+   "name": "白水晶",
+   "variant": "白水晶",
+   "material": "白水晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 25,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#e8eef2",
+   "cat": "main",
+   "stock": 28
+  },
+  {
+   "id": "s066",
+   "name": "白水晶",
+   "variant": "白水晶",
+   "material": "白水晶",
+   "tex": "crystal",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 36,
+   "mode": "pcs",
+   "rho": 2.65,
+   "color": "#e8eef2",
+   "cat": "main",
+   "stock": 35
+  },
+  {
+   "id": "s067",
+   "name": "菠菜绿",
+   "variant": "菠菜绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 35,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#3f6b47",
+   "cat": "main",
+   "stock": 42
+  },
+  {
+   "id": "s068",
+   "name": "菠菜绿",
+   "variant": "菠菜绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 60,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#3f6b47",
+   "cat": "main",
+   "stock": 49
+  },
+  {
+   "id": "s069",
+   "name": "菠菜绿",
+   "variant": "菠菜绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 95,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#3f6b47",
+   "cat": "main",
+   "stock": 56
+  },
+  {
+   "id": "s070",
+   "name": "菠菜绿",
+   "variant": "菠菜绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 135,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#3f6b47",
+   "cat": "main",
+   "stock": 23
+  },
+  {
+   "id": "s071",
+   "name": "果绿",
+   "variant": "果绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 30,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#83a04b",
+   "cat": "main",
+   "stock": 30
+  },
+  {
+   "id": "s072",
+   "name": "果绿",
+   "variant": "果绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 52,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#83a04b",
+   "cat": "main",
+   "stock": 37
+  },
+  {
+   "id": "s073",
+   "name": "果绿",
+   "variant": "果绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 82,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#83a04b",
+   "cat": "main",
+   "stock": 44
+  },
+  {
+   "id": "s074",
+   "name": "果绿",
+   "variant": "果绿",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 115,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#83a04b",
+   "cat": "main",
+   "stock": 51
+  },
+  {
+   "id": "s075",
+   "name": "晴水",
+   "variant": "晴水",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 40,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#a3c6bf",
+   "cat": "main",
+   "stock": 58
+  },
+  {
+   "id": "s076",
+   "name": "晴水",
+   "variant": "晴水",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 70,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#a3c6bf",
+   "cat": "main",
+   "stock": 25
+  },
+  {
+   "id": "s077",
+   "name": "晴水",
+   "variant": "晴水",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 110,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#a3c6bf",
+   "cat": "main",
+   "stock": 32
+  },
+  {
+   "id": "s078",
+   "name": "晴水",
+   "variant": "晴水",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 160,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#a3c6bf",
+   "cat": "main",
+   "stock": 39
+  },
+  {
+   "id": "s079",
+   "name": "白玉",
+   "variant": "白玉",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 25,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#eae5d7",
+   "cat": "main",
+   "stock": 46
+  },
+  {
+   "id": "s080",
+   "name": "白玉",
+   "variant": "白玉",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 45,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#eae5d7",
+   "cat": "main",
+   "stock": 53
+  },
+  {
+   "id": "s081",
+   "name": "白玉",
+   "variant": "白玉",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 70,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#eae5d7",
+   "cat": "main",
+   "stock": 20
+  },
+  {
+   "id": "s082",
+   "name": "白玉",
+   "variant": "白玉",
+   "material": "和田玉",
+   "tex": "jade",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 100,
+   "mode": "pcs",
+   "rho": 2.95,
+   "color": "#eae5d7",
+   "cat": "main",
+   "stock": 27
+  },
+  {
+   "id": "s083",
+   "name": "绿松石原矿",
+   "variant": "绿松石原矿",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 4,
+   "price": 22,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#3e8b8d",
+   "cat": "main",
+   "stock": 34
+  },
+  {
+   "id": "s084",
+   "name": "绿松石原矿",
+   "variant": "绿松石原矿",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 40,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#3e8b8d",
+   "cat": "main",
+   "stock": 41
+  },
+  {
+   "id": "s085",
+   "name": "绿松石原矿",
+   "variant": "绿松石原矿",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 70,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#3e8b8d",
+   "cat": "main",
+   "stock": 48
+  },
+  {
+   "id": "s086",
+   "name": "绿松石原矿",
+   "variant": "绿松石原矿",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 105,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#3e8b8d",
+   "cat": "main",
+   "stock": 55
+  },
+  {
+   "id": "s087",
+   "name": "美松",
+   "variant": "美松",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 4,
+   "price": 35,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#2b7fb5",
+   "cat": "main",
+   "stock": 22
+  },
+  {
+   "id": "s088",
+   "name": "美松",
+   "variant": "美松",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 65,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#2b7fb5",
+   "cat": "main",
+   "stock": 29
+  },
+  {
+   "id": "s089",
+   "name": "美松",
+   "variant": "美松",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 110,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#2b7fb5",
+   "cat": "main",
+   "stock": 36
+  },
+  {
+   "id": "s090",
+   "name": "美松",
+   "variant": "美松",
+   "material": "绿松石",
+   "tex": "turquoise",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 165,
+   "mode": "pcs",
+   "rho": 2.7,
+   "color": "#2b7fb5",
+   "cat": "main",
+   "stock": 43
+  },
+  {
+   "id": "s091",
+   "name": "沉香珠",
+   "variant": "沉香珠",
+   "material": "沉香",
+   "tex": "wood",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 65,
+   "mode": "pcs",
+   "rho": 0.95,
+   "color": "#5a4330",
+   "cat": "main",
+   "stock": 50
+  },
+  {
+   "id": "s092",
+   "name": "沉香珠",
+   "variant": "沉香珠",
+   "material": "沉香",
+   "tex": "wood",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 115,
+   "mode": "pcs",
+   "rho": 0.95,
+   "color": "#5a4330",
+   "cat": "main",
+   "stock": 57
+  },
+  {
+   "id": "s093",
+   "name": "沉香珠",
+   "variant": "沉香珠",
+   "material": "沉香",
+   "tex": "wood",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 180,
+   "mode": "pcs",
+   "rho": 0.95,
+   "color": "#5a4330",
+   "cat": "main",
+   "stock": 24
+  },
+  {
+   "id": "s094",
+   "name": "沉香珠",
+   "variant": "沉香珠",
+   "material": "沉香",
+   "tex": "wood",
+   "shape": "圆珠",
+   "d": 12,
+   "price": 260,
+   "mode": "pcs",
+   "rho": 0.95,
+   "color": "#5a4330",
+   "cat": "main",
+   "stock": 31
+  },
+  {
+   "id": "s095",
+   "name": "青金石圆珠",
+   "variant": "青金石圆珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 18,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 38
+  },
+  {
+   "id": "s096",
+   "name": "青金石圆珠",
+   "variant": "青金石圆珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "圆珠",
+   "d": 7,
+   "price": 25,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 45
+  },
+  {
+   "id": "s097",
+   "name": "青金石圆珠",
+   "variant": "青金石圆珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "圆珠",
+   "d": 8,
+   "price": 35,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 52
+  },
+  {
+   "id": "s098",
+   "name": "青金石圆珠",
+   "variant": "青金石圆珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "圆珠",
+   "d": 9,
+   "price": 45,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 59
+  },
+  {
+   "id": "s099",
+   "name": "青金石圆珠",
+   "variant": "青金石圆珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "圆珠",
+   "d": 10,
+   "price": 58,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 26
+  },
+  {
+   "id": "s100",
+   "name": "青金石老型珠",
+   "variant": "青金石老型珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "老型",
+   "d": 6,
+   "price": 22,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 33
+  },
+  {
+   "id": "s101",
+   "name": "青金石老型珠",
+   "variant": "青金石老型珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "老型",
+   "d": 7,
+   "price": 30,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 40
+  },
+  {
+   "id": "s102",
+   "name": "青金石老型珠",
+   "variant": "青金石老型珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "老型",
+   "d": 8,
+   "price": 42,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 47
+  },
+  {
+   "id": "s103",
+   "name": "青金石老型珠",
+   "variant": "青金石老型珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "老型",
+   "d": 9,
+   "price": 53,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 54
+  },
+  {
+   "id": "s104",
+   "name": "青金石老型珠",
+   "variant": "青金石老型珠",
+   "material": "青金石",
+   "tex": "lapis",
+   "shape": "老型",
+   "d": 10,
+   "price": 68,
+   "mode": "pcs",
+   "rho": 2.75,
+   "color": "#23356a",
+   "cat": "main",
+   "stock": 21
+  },
+  {
+   "id": "s105",
+   "name": "S925银圆珠",
+   "variant": "S925银圆珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 3,
+   "price": 6,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 28
+  },
+  {
+   "id": "s106",
+   "name": "S925银圆珠",
+   "variant": "S925银圆珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 4,
+   "price": 9,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 35
+  },
+  {
+   "id": "s107",
+   "name": "S925银圆珠",
+   "variant": "S925银圆珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 5,
+   "price": 13,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 42
+  },
+  {
+   "id": "s108",
+   "name": "S925银隔片",
+   "variant": "S925银隔片",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "隔片",
+   "d": 1,
+   "price": 2,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 49
+  },
+  {
+   "id": "s109",
+   "name": "S925银隔片",
+   "variant": "S925银隔片",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "隔片",
+   "d": 2,
+   "price": 3,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 56
+  },
+  {
+   "id": "s110",
+   "name": "S925银隔片",
+   "variant": "S925银隔片",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "隔片",
+   "d": 3,
+   "price": 4.5,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 23
+  },
+  {
+   "id": "s111",
+   "name": "S925银桶珠",
+   "variant": "S925银桶珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "桶珠",
+   "d": 6,
+   "price": 18,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 30
+  },
+  {
+   "id": "s112",
+   "name": "S925银卡环",
+   "variant": "S925银卡环",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "跑环",
+   "d": 4,
+   "price": 12,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 37
+  },
+  {
+   "id": "s113",
+   "name": "S925银跑环",
+   "variant": "S925银跑环",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "跑环",
+   "d": 8,
+   "price": 22,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 44
+  },
+  {
+   "id": "s114",
+   "name": "S925银三通",
+   "variant": "S925银三通",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "三通",
+   "d": 10,
+   "price": 35,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 51
+  },
+  {
+   "id": "s115",
+   "name": "S925银南瓜珠",
+   "variant": "S925银南瓜珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 16,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 58
+  },
+  {
+   "id": "s116",
+   "name": "S925银回纹珠",
+   "variant": "S925银回纹珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 20,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 25
+  },
+  {
+   "id": "s117",
+   "name": "S925银莲花珠",
+   "variant": "S925银莲花珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 17,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 32
+  },
+  {
+   "id": "s118",
+   "name": "S925银麻花隔珠",
+   "variant": "S925银麻花隔珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 7,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 39
+  },
+  {
+   "id": "s119",
+   "name": "S925银菱形珠",
+   "variant": "S925银菱形珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 11,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 46
+  },
+  {
+   "id": "s120",
+   "name": "S925银笑脸珠",
+   "variant": "S925银笑脸珠",
+   "material": "S925银配件",
+   "tex": "metal",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 15,
+   "mode": "pcs",
+   "rho": 10.5,
+   "color": "#c9c2b4",
+   "cat": "acc",
+   "stock": 53
+  },
+  {
+   "id": "s121",
+   "name": "18K金圆珠",
+   "variant": "18K金圆珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 3,
+   "price": 16,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 20
+  },
+  {
+   "id": "s122",
+   "name": "18K金圆珠",
+   "variant": "18K金圆珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 4,
+   "price": 22,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 27
+  },
+  {
+   "id": "s123",
+   "name": "18K金蹦迪珠",
+   "variant": "18K金蹦迪珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 2,
+   "price": 12,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 34
+  },
+  {
+   "id": "s124",
+   "name": "18K金蹦迪珠",
+   "variant": "18K金蹦迪珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 3,
+   "price": 18,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 41
+  },
+  {
+   "id": "s125",
+   "name": "18K金平隔片",
+   "variant": "18K金平隔片",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "隔片",
+   "d": 1,
+   "price": 5,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 48
+  },
+  {
+   "id": "s126",
+   "name": "18K金平隔片",
+   "variant": "18K金平隔片",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "隔片",
+   "d": 2,
+   "price": 7,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 55
+  },
+  {
+   "id": "s127",
+   "name": "18K金平隔片",
+   "variant": "18K金平隔片",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "隔片",
+   "d": 3,
+   "price": 9,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 22
+  },
+  {
+   "id": "s128",
+   "name": "18K金飞碟隔片",
+   "variant": "18K金飞碟隔片",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "隔片",
+   "d": 3,
+   "price": 11,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 29
+  },
+  {
+   "id": "s129",
+   "name": "18K金素圈跑环",
+   "variant": "18K金素圈跑环",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "跑环",
+   "d": 6,
+   "price": 28,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 36
+  },
+  {
+   "id": "s130",
+   "name": "18K金雕花跑环",
+   "variant": "18K金雕花跑环",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "跑环",
+   "d": 7,
+   "price": 38,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 43
+  },
+  {
+   "id": "s131",
+   "name": "18K金桶珠",
+   "variant": "18K金桶珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "桶珠",
+   "d": 4,
+   "price": 25,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 50
+  },
+  {
+   "id": "s132",
+   "name": "18K金桶珠",
+   "variant": "18K金桶珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "桶珠",
+   "d": 6,
+   "price": 33,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 57
+  },
+  {
+   "id": "s133",
+   "name": "18K金南瓜珠",
+   "variant": "18K金南瓜珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 5,
+   "price": 24,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 24
+  },
+  {
+   "id": "s134",
+   "name": "18K金莲花珠",
+   "variant": "18K金莲花珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 5,
+   "price": 22,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 31
+  },
+  {
+   "id": "s135",
+   "name": "18K金回纹珠",
+   "variant": "18K金回纹珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 6,
+   "price": 29,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 38
+  },
+  {
+   "id": "s136",
+   "name": "18K金麻花隔珠",
+   "variant": "18K金麻花隔珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 3,
+   "price": 10,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 45
+  },
+  {
+   "id": "s137",
+   "name": "18K金菱形珠",
+   "variant": "18K金菱形珠",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "圆珠",
+   "d": 4,
+   "price": 18,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 52
+  },
+  {
+   "id": "s138",
+   "name": "18K金卡环",
+   "variant": "18K金卡环",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "跑环",
+   "d": 3,
+   "price": 20,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 59
+  },
+  {
+   "id": "s139",
+   "name": "18K金卡环",
+   "variant": "18K金卡环",
+   "material": "18K金配件",
+   "tex": "gold",
+   "shape": "跑环",
+   "d": 5,
+   "price": 26,
+   "mode": "pcs",
+   "rho": 15.5,
+   "color": "#d9b26a",
+   "cat": "acc",
+   "stock": 26
+  }
+ ]
 };
+
+const DEFAULT_BEADS = CATALOG.skus;
+
+const DEFAULT_DESIGN = ["s008","s037","s109","s008","s012","s109","s008","s032","s109","s008","s037","s109","s008","s037","s109","s008","s012","s109","s008","s032","s109","s008","s037","s109","s008"];
+
+return { CATALOG: CATALOG, DEFAULT_BEADS: DEFAULT_BEADS, DEFAULT_DESIGN: DEFAULT_DESIGN };
 
 })();
 </script>
 <script>
 (function () {
-  var ringUtil = ring, drawUtil = draw, price = pricing, mock = mockBeads;
+  var ringUtil = ring, drawUtil = draw, priceUtil = pricing;
+  var CAT = catalog.CATALOG;
+  var SKUS = CAT.skus;
+  var byId = {};
+  SKUS.forEach(function (s) { byId[s.id] = s; });
 
   var canvas = document.getElementById('ring');
   var ctx = canvas.getContext('2d');
   var DPR = Math.min(3, window.devicePixelRatio || 1);
 
-  var beadMap = {};
-  mock.DEFAULT_BEADS.forEach(function (b) { beadMap[b.id] = b; });
-
-  var design = mock.DEFAULT_DESIGN.slice();
+  var design = catalog.DEFAULT_DESIGN.slice();
   var wrist = 16.0;
   var selected = -1;
-  var cat = 'main';
+  var matIdx = 0, varIdx = 0;
   var L = null, W = 0, H = 0;
   var anim = { cur: [], targets: [], t: 1 };
+  var spin = { t: 1 };
   var drag = null;
-  var CAT_LABEL = { main: '主珠', spacer: '隔珠', acc: '配件' };
+
+  function materialList() { return CAT.materials; }
+  function curMat() { return materialList()[matIdx]; }
+  function curVar() { return curMat().variants[varIdx] || curMat().variants[0]; }
 
   /* ---------- 尺寸 ---------- */
   function resize() {
     var stage = canvas.parentNode;
     var w = stage.clientWidth - 24;
-    var h = stage.clientHeight - 8;
-    W = Math.max(220, Math.min(w, h * 1.06));
-    H = Math.max(200, Math.min(h, W * 1.02));
+    var h = stage.clientHeight - 6;
+    W = Math.max(220, Math.min(w, h * 1.05));
+    H = Math.max(180, Math.min(h, W * 1.0));
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
     canvas.width = Math.round(W * DPR);
@@ -920,53 +4325,47 @@ return {
   }
 
   /* ---------- 几何 ---------- */
-  function beadsOf() {
-    return design.map(function (id) { return beadMap[id]; }).filter(Boolean);
-  }
+  function beadsOf() { return design.map(function (id) { return byId[id]; }).filter(Boolean); }
 
   function build(animate) {
     var beads = beadsOf();
     if (!beads.length) {
-      L = null; anim = { cur: [], targets: [], t: 1 };
-      stats();
-      render();
-      return;
+      L = null; anim = { cur: [], targets: [], t: 1 }; stats(); render(); return;
     }
     var geo = ringUtil.solveRing(beads, ringUtil.GAP_MM);
     var scale = Math.min(W, H) * 0.86 / geo.outerD;
     L = {
-      beads: beads,
-      ring: geo,
+      beads: beads, ring: geo,
       RoutPx: geo.Rout * scale,
       radiiPx: geo.radii.map(function (x) { return x * scale; }),
       beadPx: beads.map(function (b) { return (b.d * scale) / 2; }),
-      cx: W / 2,
-      cy: H / 2,
+      cx: W / 2, cy: H / 2,
       angles: geo.angles.slice(),
       insertAngles: geo.angles.map(function (a) { return a - 0.12; }),
       lengthMm: geo.lengthMm
     };
     if (animate && anim.cur.length === L.angles.length) {
-      anim.targets = L.angles.slice(); anim.t = 0; tick();
+      anim.targets = L.angles.slice(); anim.t = 0; loop();
     } else {
       anim = { cur: L.angles.slice(), targets: L.angles.slice(), t: 1 };
     }
-    stats();
-    render();
+    stats(); render();
   }
 
-  function tick() {
-    if (anim.t >= 1) return;
-    anim.t = Math.min(1, anim.t + 0.12);
-    var e = anim.t < 0.5 ? 2 * anim.t * anim.t : 1 - Math.pow(-2 * anim.t + 2, 2) / 2;
-    for (var i = 0; i < anim.cur.length; i++) {
-      var d = anim.targets[i] - anim.cur[i];
-      while (d > Math.PI) d -= Math.PI * 2;
-      while (d < -Math.PI) d += Math.PI * 2;
-      anim.cur[i] += d * e;
+  function loop() {
+    if (anim.t < 1) {
+      anim.t = Math.min(1, anim.t + 0.12);
+      var e = anim.t < 0.5 ? 2 * anim.t * anim.t : 1 - Math.pow(-2 * anim.t + 2, 2) / 2;
+      for (var i = 0; i < anim.cur.length; i++) {
+        var d = anim.targets[i] - anim.cur[i];
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d < -Math.PI) d += Math.PI * 2;
+        anim.cur[i] += d * e;
+      }
     }
+    if (spin.t < 1) spin.t = Math.min(1, spin.t + 0.035);
     render();
-    requestAnimationFrame(tick);
+    if (anim.t < 1 || spin.t < 1) requestAnimationFrame(loop);
   }
 
   function render() {
@@ -978,29 +4377,30 @@ return {
       ctx.fillText('还没有珠子，下面点一颗开始', W / 2, H / 2);
       return;
     }
-    L.angles = anim.cur;
+    var off = spin.t < 1 ? (1 - Math.pow(1 - spin.t, 3)) * Math.PI * 0.6 : 0;
+    L.angles = anim.cur.map(function (a) { return a + off; });
     drawUtil.drawScene(ctx, L, { width: W, height: H, centerText: false, selectedIndex: selected });
   }
 
   /* ---------- 数据面板 ---------- */
   function stats() {
     var beads = beadsOf();
-    var w = price.sumWeight(beads);
-    var p = price.sumPrice(beads);
+    var w = priceUtil.sumWeight(beads);
+    var p = priceUtil.sumPrice(beads);
     var lenCm = L ? L.lengthMm / 10 : 0;
     document.getElementById('price').textContent = p.toFixed(0);
-    document.getElementById('meta').textContent = beads.length + ' 颗 · ' + w.toFixed(1) + 'g · 串长 ' + lenCm.toFixed(1) + 'cm';
-    var fit = price.fitLabel(lenCm, wrist);
+    document.getElementById('meta').textContent =
+      beads.length + ' 颗 · 参考克重 ' + w.toFixed(1) + 'g · 串长 ' + lenCm.toFixed(1) + 'cm';
+    var fit = priceUtil.fitLabel(lenCm, wrist);
     var box = document.getElementById('fit');
     box.className = 'fit' + (fit.level === 'warn' ? ' warn' : '');
-    document.getElementById('fitText').textContent = fit.text + ' · ' + (lenCm - wrist >= 0 ? '长 ' : '短 ') + Math.abs(lenCm - wrist).toFixed(1) + 'cm';
+    document.getElementById('fitText').textContent =
+      fit.text + ' · 余量 ' + (lenCm - wrist >= 0 ? '' : '−') + Math.abs(lenCm - wrist).toFixed(1) + 'cm';
 
-    var label = { amber: '蜜蜡', agate: '南红', turquoise: '绿松', wood: '木料', bodhi: '菩提', metal: '银' };
     var agg = {}, order = [];
     beads.forEach(function (b) {
-      var k = label[b.tex] || '其他';
-      if (!agg[k]) { agg[k] = 0; order.push(k); }
-      agg[k]++;
+      if (!agg[b.material]) { agg[b.material] = 0; order.push(b.material); }
+      agg[b.material]++;
     });
     var mix = document.getElementById('mix');
     mix.innerHTML = '';
@@ -1016,18 +4416,13 @@ return {
     var r = canvas.getBoundingClientRect();
     return { x: ev.clientX - r.left, y: ev.clientY - r.top };
   }
-
   function norm(a, base) {
     while (a < base) a += Math.PI * 2;
     while (a >= base + Math.PI * 2) a -= Math.PI * 2;
     return a;
   }
-
   function hit(p) {
     if (!L) return -1;
-    var dx = p.x - L.cx, dy = p.y - L.cy;
-    var dist = Math.sqrt(dx * dx + dy * dy);
-    var pa = Math.atan2(dy, dx);
     var best = -1, bestScore = 1e9;
     for (var i = 0; i < anim.cur.length; i++) {
       var bx = L.cx + Math.cos(anim.cur[i]) * L.radiiPx[i];
@@ -1037,12 +4432,9 @@ return {
     }
     return best;
   }
-
-  // 指针角度落在哪两颗之间 → 插入槽
   function slotAt(pa) {
     if (!L) return 0;
-    var base = anim.cur[0];
-    var p = norm(pa, base);
+    var base = anim.cur[0], p = norm(pa, base);
     for (var i = 0; i < anim.cur.length; i++) {
       var a0 = norm(anim.cur[i], base);
       var a1 = i === anim.cur.length - 1 ? Math.PI * 2 : norm(anim.cur[i + 1], base);
@@ -1051,122 +4443,98 @@ return {
     return 0;
   }
 
+  var pressTimer = null, pressMoved = false, pressSku = null;
+
   canvas.addEventListener('pointerdown', function (ev) {
     ev.preventDefault();
     var p = point(ev);
     var i = hit(p);
     selected = i;
     drag = i >= 0 ? { from: i, moved: false, x: p.x, y: p.y, slot: -1 } : null;
-    render();
-    opsState();
+    render(); opsState();
+    if (i >= 0) {
+      pressMoved = false;
+      pressTimer = setTimeout(function () {
+        if (!pressMoved) showInfo(L.beads[i]);
+      }, 480);
+    }
     if (i >= 0 && canvas.setPointerCapture) canvas.setPointerCapture(ev.pointerId);
   });
 
   canvas.addEventListener('pointermove', function (ev) {
     if (!drag) return;
     var p = point(ev);
-    if (!drag.moved && Math.hypot(p.x - drag.x, p.y - drag.y) > 10) drag.moved = true;
+    if (!drag.moved && Math.hypot(p.x - drag.x, p.y - drag.y) > 10) { drag.moved = true; pressMoved = true; clearTimeout(pressTimer); }
     if (!drag.moved) return;
     drag.slot = slotAt(Math.atan2(p.y - L.cy, p.x - L.cx));
-    // 拖动预览：把被拖的珠子提出来画在手指上
     render();
-    var b = L.beads[drag.from];
     ctx.save();
     ctx.globalAlpha = .95;
-    drawUtil.drawBead(ctx, p.x, p.y - 26, L.beadPx[drag.from] * 1.1, b, -Math.PI / 2, {});
+    drawUtil.drawBead(ctx, p.x, p.y - 26, L.beadPx[drag.from] * 1.1, L.beads[drag.from], -Math.PI / 2, {});
     ctx.restore();
   });
 
-  canvas.addEventListener('pointerup', function (ev) {
+  canvas.addEventListener('pointerup', function () {
+    clearTimeout(pressTimer);
     if (!drag) return;
     var d = drag; drag = null;
     if (d.moved && d.slot >= 0) {
       var r = reorder.moveToSlot(design, d.from, d.slot);
-      design = r.arr;
-      selected = r.index;
-      build(true);
-    } else {
-      render();
-    }
+      design = r.arr; selected = r.index; build(true);
+    } else { render(); }
     opsState();
   });
+  canvas.addEventListener('pointercancel', function () { clearTimeout(pressTimer); drag = null; render(); });
 
-  canvas.addEventListener('pointercancel', function () { drag = null; render(); });
-
-  /* ---------- 操作按钮 ---------- */
+  /* ---------- 操作 ---------- */
   function move(dir) {
     if (selected < 0 || !design.length) return;
-    var n = design.length;
-    var j = (selected + dir + n) % n;
+    var n = design.length, j = (selected + dir + n) % n;
     var tmp = design[selected]; design[selected] = design[j]; design[j] = tmp;
-    selected = j;
-    build(true);
-    opsState();
+    selected = j; build(true); opsState();
   }
-
   function swap() {
     if (selected < 0) return;
-    var cur = beadMap[design[selected]];
-    var pool = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === cur.cat && b.id !== cur.id; });
+    var cur = byId[design[selected]];
+    var pool = SKUS.filter(function (b) { return b.material === cur.material && b.variant === cur.variant && b.id !== cur.id; });
+    if (!pool.length) pool = SKUS.filter(function (b) { return b.material === cur.material && b.id !== cur.id; });
     if (!pool.length) return;
-    var idx = 0;
-    for (var i = 0; i < pool.length; i++) if (pool[i].id === cur.id) idx = i;
-    var curIdx = design.filter(function (id) { return beadMap[id].cat === cur.cat; }).indexOf(cur.id);
-    design[selected] = pool[(Math.max(0, curIdx) + 1) % pool.length].id;
+    var idx = pool.findIndex(function (b) { return b.d >= cur.d; });
+    design[selected] = pool[idx < 0 ? 0 : idx].id;
     build(true);
   }
-
   function remove() {
     if (selected < 0) return;
     design.splice(selected, 1);
     selected = Math.min(selected, design.length - 1);
-    build(true);
-    opsState();
+    build(true); opsState();
   }
-
-  function clearAll() {
-    design = []; selected = -1;
-    build(false);
-    opsState();
-  }
+  function clearAll() { design = []; selected = -1; build(false); opsState(); toast('已清空'); }
 
   function autoMix() {
-    var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)].id; };
-    // 主珠优先挑值钱的（蜜蜡/南红），木料菩提当配角，配出来才像卖得出去的样子
-    var good = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === 'main' && b.d >= 8 && b.price >= 40; });
-    var any = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === 'main' && b.d >= 8; });
-    var sps = mock.DEFAULT_BEADS.filter(function (b) { return b.cat === 'spacer'; });
-    var mains = Math.random() < 0.85 ? good : any;
+    var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+    var mains = SKUS.filter(function (s) { return s.cat === 'main' && s.d >= 8; });
+    var gold = mains.filter(function (s) { return s.tex === 'amber' || s.tex === 'agate' || s.tex === 'jade'; });
+    var base = gold.length ? gold : mains;
+    var accs = SKUS.filter(function (s) { return s.cat === 'acc' && s.d <= 4; });
+    var A = pick(base), B = pick(base);
+    while (B.id === A.id) B = pick(base);
 
-    var a = pick(mains), b = pick(mains);
-    while (b === a) b = pick(mains);
-
-    var target = (wrist + 1.2) * 10;      // 目标：比手围长 1.2cm
-    var out = [];
-    var len = 0;
+    var target = (wrist + 1.2) * 10, out = [], len = 0;
     while (len < target && out.length < 60) {
-      if (out.length && out.length % 5 === 0 && Math.random() > 0.35) {
-        out.push(pick(sps));              // 每隔几颗垫一片
-      } else {
-        out.push(Math.random() > 0.5 ? a : b);
-      }
-      len = out.reduce(function (s, id) { return s + beadMap[id].d + ringUtil.GAP_MM; }, 0);
+      if (out.length && out.length % 3 === 0 && accs.length && Math.random() > 0.25) out.push(pick(accs).id);
+      else out.push(Math.random() > 0.5 ? A.id : B.id);
+      len = out.reduce(function (s, id) { return s + byId[id].d + ringUtil.GAP_MM; }, 0);
     }
-    // 超了就撤掉最后一颗，别一股脑加到 19cm
     while (out.length > 3 && len > (wrist + 1.8) * 10) {
-      var last = beadMap[out.pop()];
-      len -= last.d + ringUtil.GAP_MM;
+      len -= byId[out.pop()].d + ringUtil.GAP_MM;
     }
-    design = out;
-    selected = -1;
-    build(true);
-    opsState();
-    toast('已配好 ' + out.length + ' 颗 · 串长 ' + (len / 10).toFixed(1) + 'cm');
+    design = out; selected = -1; build(true); opsState();
+    toast('已配好 ' + out.length + ' 颗 · ' + (len / 10).toFixed(1) + 'cm');
   }
 
   document.getElementById('ops').addEventListener('click', function (ev) {
     var op = ev.target.getAttribute && ev.target.getAttribute('data-op');
-    if (!op) return;
     if (op === 'left') move(-1);
     else if (op === 'right') move(1);
     else if (op === 'swap') swap();
@@ -1177,71 +4545,239 @@ return {
   function opsState() {
     var has = selected >= 0;
     Array.prototype.forEach.call(document.querySelectorAll('#ops button'), function (b) {
-      var op = b.getAttribute('data-op');
-      if (op !== 'clear') b.disabled = !has;
-      else b.disabled = !design.length;
+      b.disabled = b.getAttribute('data-op') === 'clear' ? !design.length : !has;
     });
   }
 
-  /* ---------- 珠子库 ---------- */
-  function renderCats() {
-    var box = document.getElementById('cats');
+  /* ---------- 材质 / 款式 / 尺寸 ---------- */
+  function renderMats() {
+    var box = document.getElementById('mats');
     box.innerHTML = '';
-    ['main', 'spacer', 'acc'].forEach(function (k) {
-      var s = document.createElement(k === cat ? 'b' : 'span');
-      s.textContent = CAT_LABEL[k];
-      s.style.cursor = 'pointer';
-      s.addEventListener('click', function () { cat = k; renderCats(); renderShelf(); });
-      box.appendChild(s);
+    var lb = document.createElement('i'); lb.className = 'lbl'; lb.textContent = '材质';
+    box.appendChild(lb);
+    materialList().forEach(function (m, i) {
+      var el = document.createElement(i === matIdx ? 'b' : 'span');
+      el.textContent = m.material;
+      el.addEventListener('click', function () { matIdx = i; varIdx = 0; renderMats(); renderVars(); renderShelf(); });
+      box.appendChild(el);
+    });
+    box.scrollLeft = 0;
+  }
+
+  function renderVars() {
+    var box = document.getElementById('vars');
+    box.innerHTML = '';
+    var m = curMat();
+    var lb2 = document.createElement('i'); lb2.className = 'lbl'; lb2.textContent = '款式';
+    box.appendChild(lb2);
+    if (m.variants.length < 2) { return; }
+    m.variants.forEach(function (v, i) {
+      var el = document.createElement(i === varIdx ? 'b' : 'span');
+      el.textContent = v.variant.replace(m.material, '').replace('配件', '') || v.variant;
+      el.addEventListener('click', function () { varIdx = i; renderVars(); renderShelf(); });
+      box.appendChild(el);
     });
   }
 
   function renderShelf() {
     var box = document.getElementById('shelf');
     box.innerHTML = '';
-    mock.DEFAULT_BEADS.filter(function (b) { return b.cat === cat; }).forEach(function (b) {
+    var v = curVar();
+    if (!v) return;
+    v.sizes.forEach(function (sz) {
+      var sku = byId[sz.id];
       var btn = document.createElement('button');
-      btn.className = 'tile' + (b.stock <= 0 ? ' out' : '');
+      btn.className = 'tile';
       var thumb = document.createElement('div'); thumb.className = 'thumb';
       var c = document.createElement('canvas');
-      c.width = 56 * 2; c.height = 56 * 2; c.style.width = '56px'; c.style.height = '56px';
+      c.width = 54 * 2; c.height = 54 * 2; c.style.width = '54px'; c.style.height = '54px';
       var cc = c.getContext('2d'); cc.scale(2, 2);
-      drawUtil.drawBead(cc, 28, 29, 18, b, -Math.PI / 2, {});
+      var r = Math.min(26, 9 + (sku.d - 4) * 1.6);
+      drawUtil.drawBead(cc, 27, 28, r, sku, -Math.PI / 2, {});
       thumb.appendChild(c);
-      var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = b.name;
-      var pr = document.createElement('div'); pr.className = 'pr';
-      pr.textContent = b.mode === 'g' ? '¥' + b.price + '/g' : '¥' + b.price + '/件';
-      btn.appendChild(thumb); btn.appendChild(nm); btn.appendChild(pr);
-      btn.addEventListener('click', function () { add(b.id); });
+      var t = document.createElement('div'); t.className = 'sz'; t.textContent = sz.d + 'mm';
+      var p = document.createElement('div'); p.className = 'pr'; p.textContent = '¥' + sku.price;
+      btn.appendChild(thumb); btn.appendChild(t); btn.appendChild(p);
+
+      // 点一下加进串；长按看实拍图与寓意
+      var timer = null, moved = false;
+      btn.addEventListener('pointerdown', function () {
+        moved = false;
+        timer = setTimeout(function () { if (!moved) { showInfo(sku); } }, 460);
+      });
+      btn.addEventListener('pointermove', function () { moved = true; clearTimeout(timer); });
+      btn.addEventListener('pointerup', function () {
+        clearTimeout(timer);
+        if (!moved) add(sku.id);
+      });
+      btn.addEventListener('pointercancel', function () { clearTimeout(timer); });
       box.appendChild(btn);
     });
   }
 
   function add(id) {
     if (design.length >= 60) { toast('再多就编不进去了'); return; }
-    var n = design.length;
     if (selected >= 0) design.splice(selected + 1, 0, id);
     else design.push(id);
     selected = selected >= 0 ? selected + 1 : design.length - 1;
-    build(true);
-    opsState();
+    build(true); opsState();
   }
 
-  /* ---------- 保存 ---------- */
-  document.getElementById('save').addEventListener('click', function () {
-    var arr = JSON.parse(localStorage.getItem('bead_designs') || '[]');
-    arr.unshift({ at: Date.now(), ids: design.slice(), price: price.sumPrice(beadsOf()).toFixed(0) });
-    localStorage.setItem('bead_designs', JSON.stringify(arr.slice(0, 20)));
-    toast('已存到本机（共 ' + Math.min(arr.length, 20) + ' 条）');
+  /* ---------- 长按详情 ---------- */
+  function materialMeta(tex) {
+    var m = null;
+    materialList().forEach(function (x) { if (x.tex === tex && !m) m = x; });
+    return m || {};
+  }
+
+  function showInfo(sku) {
+    var m = materialMeta(sku.tex);
+    var panel = document.getElementById('infoPanel');
+    panel.innerHTML = '';
+    var close = document.createElement('div'); close.className = 'close'; close.textContent = '关闭';
+    close.addEventListener('click', function () { document.getElementById('info').classList.remove('on'); });
+    var h = document.createElement('h2'); h.textContent = sku.name;
+    var k = document.createElement('div'); k.className = 'k'; k.textContent = (m.title || sku.material) + ' · ' + sku.shape;
+
+    // 实拍图位置：真机上这里是 image 标签，没有图就先画一颗
+    var photo = document.createElement('div'); photo.className = 'photo';
+    var c = document.createElement('canvas');
+    c.width = 300; c.height = 300; c.style.width = '96px'; c.style.height = '96px';
+    var cc = c.getContext('2d'); cc.scale(3, 3);
+    drawUtil.drawBead(cc, 50, 52, 40, sku, -Math.PI / 2, {});
+    photo.textContent = '';
+    photo.appendChild(c);
+    var hint = document.createElement('span');
+    hint.style.cssText = 'font-size:10px;color:#a89478;margin-left:10px';
+    hint.textContent = '实拍图占位';
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex;align-items:center;gap:6px';
+    wrap.appendChild(photo); wrap.appendChild(hint);
+
+    var p1 = document.createElement('p');
+    p1.innerHTML = '<b style="color:#8a7350">来源</b>　' + (m.origin || '以实拍为准');
+    var p2 = document.createElement('p');
+    p2.innerHTML = '<b style="color:#8a7350">寓意</b>　' + (m.meaning || '心之所向，串成一件');
+
+    var pb = document.createElement('div'); pb.className = 'pricebig'; pb.textContent = '¥' + sku.price + ' / 颗';
+
+    panel.appendChild(close); panel.appendChild(h); panel.appendChild(k);
+    panel.appendChild(wrap); panel.appendChild(p1); panel.appendChild(p2); panel.appendChild(pb);
+
+    var varSizes = [];
+    materialList().forEach(function (mm) {
+      if (mm.material !== sku.material) return;
+      mm.variants.forEach(function (vv) { if (vv.variant === sku.variant) varSizes = vv.sizes; });
+    });
+    if (varSizes.length > 1) {
+      var sizes = document.createElement('div'); sizes.className = 'sizes';
+      varSizes.forEach(function (sz) {
+        var b = document.createElement('button');
+        b.textContent = sz.d + 'mm　¥' + sz.price;
+        b.addEventListener('click', function () {
+          add(sz.id);
+          document.getElementById('info').classList.remove('on');
+        });
+        sizes.appendChild(b);
+      });
+      panel.appendChild(sizes);
+    }
+    document.getElementById('info').classList.add('on');
+  }
+
+  /* ---------- 订购须知 ---------- */
+  var NOTICE = [
+    ['关于材质', '水晶、宝石类珠子每一颗都是天然独有的，会带有天然生长印记，很难做到颗颗毫无瑕疵。矿坑、冰裂、色带、棉絮都属于天然正常现象；珠子存在 1mm 以内尺寸浮动、照片轻微色差，都不属于质量问题。部分材质带有国检认可的优化工艺，同样不属于瑕疵。默认配绳为透明高弹弹力绳或无弹力棉绳。'],
+    ['关于发货', 'DIY 手串定制工期一般 3–5 个工作日。非偏远地区满 68 元包邮，偏远地区满 128 元包邮。不支持货到付款，默认发中通快递；着急可下单时自选顺丰、加急发货。'],
+    ['关于售后', '收到货有 48 小时鉴赏期，有质量问题可以联系客服退换。手串都是手工挑选、手工串制，无质量问题的个人原因退货需收取订单金额 20% 手工费，最高不超过 50 元。下单前可看实拍图参考。'],
+    ['金属配饰', '没办法保证永久不掉色，后期如果掉色可以邮寄回来免费补色，邮费自理。']
+  ];
+  document.getElementById('noticeBtn').addEventListener('click', function () {
+    var panel = document.getElementById('noticePanel');
+    if (!panel.childNodes.length) {
+      var close = document.createElement('div'); close.className = 'close'; close.textContent = '关闭';
+      close.addEventListener('click', function () { document.getElementById('noticeWrap').classList.remove('on'); });
+      var h = document.createElement('h2'); h.textContent = '珠串 DIY 订购须知';
+      panel.appendChild(close); panel.appendChild(h);
+      NOTICE.forEach(function (it) {
+        var p = document.createElement('p');
+        p.innerHTML = '<b style="color:#8a7350">' + it[0] + '</b><br>' + it[1];
+        panel.appendChild(p);
+      });
+      var tip = document.createElement('p');
+      tip.style.color = '#a08c66';
+      tip.textContent = '心如珠宝 · 天然材质，接受它的不完美';
+      panel.appendChild(tip);
+    }
+    document.getElementById('noticeWrap').classList.add('on');
+  });
+
+  /* ---------- 完成 ---------- */
+  var WORDS = {
+    amber: ['温润护身，岁岁平安', '蜜蜡凝光，愿你心安'],
+    agate: ['朱红压场，本命安康', '南红一颗，喜气登门'],
+    jade: ['玉润心安，事缓则圆', '君子如玉，温良有光'],
+    turquoise: ['天青护佑，路远皆顺'],
+    crystal: ['清澈见底，心想事成'],
+    pearl: ['圆圆满满，好事成双'],
+    stone: ['朱砂一点，百邪不近'],
+    wood: ['一炉沉香，半日清闲'],
+    lapis: ['青金在腕，决断在心'],
+    metal: [''],
+    gold: ['']
+  };
+
+  document.getElementById('done').addEventListener('click', function () {
+    var beads = beadsOf();
+    if (beads.length < 3) { toast('再添几颗吧'); return; }
+
+    spin = { t: 0 };
+    requestAnimationFrame(loop);
+
+    var counts = {};
+    beads.forEach(function (b) { counts[b.tex] = (counts[b.tex] || 0) + 1; });
+    var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+    var pool = (WORDS[top] || ['']).filter(Boolean);
+    var word = pool.length ? pool[Math.floor(Math.random() * pool.length)] : '心之所向，串成一件';
+
+    var p = priceUtil.sumPrice(beads);
+    var pts = Math.floor(p);
+    var card = document.getElementById('doneCard');
+    card.innerHTML =
+      '<div class="seal">心如</div>' +
+      '<div class="word">' + word + '<small>心如珠宝 · 这一串只为你</small></div>' +
+      '<div class="statline"><b>¥' + p.toFixed(0) + '</b>　' + beads.length + ' 颗　' +
+        (L.lengthMm / 10).toFixed(1) + 'cm<br>' +
+        '可得 <b style="font-size:14px">' + pts + '</b> 积分（100 积分抵 10 元）</div>' +
+      '<div class="tip">转发给好友，好友注册即送 50 元券 · 发到广场被采纳下单再返 3%</div>' +
+      '<div class="row2"><button id="doneBack">再改改</button><button id="doneSave">存这条串</button></div>';
+
+    card.querySelector('#doneBack').addEventListener('click', function () {
+      document.getElementById('doneWrap').classList.remove('on');
+    });
+    card.querySelector('#doneSave').addEventListener('click', function () {
+      var arr = JSON.parse(localStorage.getItem('xinru_designs') || '[]');
+      arr.unshift({ at: Date.now(), ids: design.slice(), price: p.toFixed(0) });
+      localStorage.setItem('xinru_designs', JSON.stringify(arr.slice(0, 20)));
+      toast('已存到本机（共 ' + Math.min(arr.length, 20) + ' 条）');
+      document.getElementById('doneWrap').classList.remove('on');
+    });
+
+    document.getElementById('doneWrap').classList.add('on');
   });
 
   document.getElementById('auto').addEventListener('click', autoMix);
 
+  Array.prototype.forEach.call(document.querySelectorAll('.sheet'), function (el) {
+    el.addEventListener('click', function (ev) {
+      if (ev.target === el) el.classList.remove('on');
+    });
+  });
+
   var toastTimer;
   function toast(msg) {
     var t = document.getElementById('toast');
-    t.textContent = msg;
-    t.className = 'on';
+    t.textContent = msg; t.className = 'on';
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.className = ''; }, 1600);
   }
@@ -1250,8 +4786,8 @@ return {
   window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
 
   resize();
-  renderCats();
-  renderShelf();
+  renderMats(); renderVars(); renderShelf();
+  if (design.length) { selected = 0; render(); }
   opsState();
 })();
 </script>
