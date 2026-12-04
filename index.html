@@ -4551,6 +4551,8 @@ return { CATALOG: CATALOG, DEFAULT_BEADS: DEFAULT_BEADS, DEFAULT_DESIGN: DEFAULT
   function clearAll() { design = []; selected = -1; build(false); opsState(); toast('已清空'); }
 
   function autoMix() {
+    // 已经配了一半的，别一键给冲掉
+    if (design.length >= 3 && !window.confirm('会用新方案替换现在这条串，继续吗？')) return;
     var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
     var mains = SKUS.filter(function (s) { return s.cat === 'main' && s.d >= 8; });
     var gold = mains.filter(function (s) { return s.tex === 'amber' || s.tex === 'agate' || s.tex === 'jade'; });
